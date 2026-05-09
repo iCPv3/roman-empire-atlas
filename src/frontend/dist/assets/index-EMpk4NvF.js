@@ -27947,12 +27947,365 @@ var leafletSrc = { exports: {} };
 })(leafletSrc, leafletSrc.exports);
 var leafletSrcExports = leafletSrc.exports;
 const L$1 = /* @__PURE__ */ getDefaultExportFromCjs(leafletSrcExports);
+function aucToBcAd(auc) {
+  const ad = auc - 753;
+  if (ad <= 0) return `${754 - auc} BC`;
+  return `${ad} AD`;
+}
+function bcAdToAuc(year, era) {
+  if (era === "BC") return 754 - year;
+  return year + 753;
+}
+const RULERS = [
+  { name: "Romulus", title: "Rex", aucStart: 1, aucEnd: 38, era: "Kingdom" },
+  {
+    name: "Numa Pompilius",
+    title: "Rex",
+    aucStart: 38,
+    aucEnd: 93,
+    era: "Kingdom"
+  },
+  {
+    name: "Tullus Hostilius",
+    title: "Rex",
+    aucStart: 93,
+    aucEnd: 114,
+    era: "Kingdom"
+  },
+  {
+    name: "Ancus Marcius",
+    title: "Rex",
+    aucStart: 114,
+    aucEnd: 138,
+    era: "Kingdom"
+  },
+  {
+    name: "Tarquinius Priscus",
+    title: "Rex",
+    aucStart: 138,
+    aucEnd: 176,
+    era: "Kingdom"
+  },
+  {
+    name: "Servius Tullius",
+    title: "Rex",
+    aucStart: 176,
+    aucEnd: 219,
+    era: "Kingdom"
+  },
+  {
+    name: "Tarquinius Superbus",
+    title: "Rex",
+    aucStart: 219,
+    aucEnd: 244,
+    era: "Kingdom"
+  },
+  {
+    name: "Senate / Consuls",
+    title: "Consules",
+    aucStart: 245,
+    aucEnd: 705,
+    era: "Republic"
+  },
+  {
+    name: "Julius Caesar",
+    title: "Dictator Perpetuo",
+    aucStart: 706,
+    aucEnd: 710,
+    era: "Republic"
+  },
+  {
+    name: "Mark Antony / Octavian",
+    title: "Triumviri",
+    aucStart: 710,
+    aucEnd: 726,
+    era: "Republic"
+  },
+  {
+    name: "Augustus",
+    title: "Princeps / Imperator",
+    aucStart: 727,
+    aucEnd: 767,
+    era: "Principate"
+  },
+  {
+    name: "Tiberius",
+    title: "Imperator",
+    aucStart: 767,
+    aucEnd: 790,
+    era: "Principate"
+  },
+  {
+    name: "Caligula",
+    title: "Imperator",
+    aucStart: 790,
+    aucEnd: 794,
+    era: "Principate"
+  },
+  {
+    name: "Claudius",
+    title: "Imperator",
+    aucStart: 794,
+    aucEnd: 807,
+    era: "Principate"
+  },
+  {
+    name: "Nero",
+    title: "Imperator",
+    aucStart: 807,
+    aucEnd: 821,
+    era: "Principate"
+  },
+  {
+    name: "Vespasian",
+    title: "Imperator",
+    aucStart: 822,
+    aucEnd: 832,
+    era: "Principate"
+  },
+  {
+    name: "Domitian",
+    title: "Imperator",
+    aucStart: 834,
+    aucEnd: 849,
+    era: "Principate"
+  },
+  {
+    name: "Nerva",
+    title: "Imperator",
+    aucStart: 849,
+    aucEnd: 851,
+    era: "Principate"
+  },
+  {
+    name: "Trajan",
+    title: "Imperator / Optimus Princeps",
+    aucStart: 851,
+    aucEnd: 870,
+    era: "Principate"
+  },
+  {
+    name: "Hadrian",
+    title: "Imperator",
+    aucStart: 870,
+    aucEnd: 891,
+    era: "Principate"
+  },
+  {
+    name: "Antoninus Pius",
+    title: "Imperator",
+    aucStart: 891,
+    aucEnd: 914,
+    era: "Principate"
+  },
+  {
+    name: "Marcus Aurelius",
+    title: "Imperator / Philosophus",
+    aucStart: 914,
+    aucEnd: 933,
+    era: "Principate"
+  },
+  {
+    name: "Commodus",
+    title: "Imperator",
+    aucStart: 933,
+    aucEnd: 945,
+    era: "Principate"
+  },
+  {
+    name: "Septimius Severus",
+    title: "Imperator",
+    aucStart: 946,
+    aucEnd: 961,
+    era: "Principate"
+  },
+  {
+    name: "Crisis Emperors",
+    title: "Imperatores (multiple)",
+    aucStart: 962,
+    aucEnd: 1036,
+    era: "Principate"
+  },
+  {
+    name: "Diocletian",
+    title: "Dominus et Augustus",
+    aucStart: 1037,
+    aucEnd: 1057,
+    era: "Dominate"
+  },
+  {
+    name: "Constantine I",
+    title: "Augustus / Victor",
+    aucStart: 1059,
+    aucEnd: 1083,
+    era: "Dominate"
+  },
+  {
+    name: "Valentinian I / Valens",
+    title: "Augusti (East/West)",
+    aucStart: 1117,
+    aucEnd: 1131,
+    era: "Dominate"
+  },
+  {
+    name: "Theodosius I",
+    title: "Augustus / Magnus",
+    aucStart: 1132,
+    aucEnd: 1148,
+    era: "Dominate"
+  },
+  {
+    name: "Honorius / Arcadius",
+    title: "Augusti (Divided)",
+    aucStart: 1148,
+    aucEnd: 1175,
+    era: "Dominate"
+  },
+  {
+    name: "Valentinian III",
+    title: "Augustus (West)",
+    aucStart: 1176,
+    aucEnd: 1208,
+    era: "Dominate"
+  },
+  {
+    name: "Romulus Augustulus",
+    title: "Augustus (West, Last)",
+    aucStart: 1226,
+    aucEnd: 1229,
+    era: "Dominate"
+  }
+];
+function getRulerForYear(aucYear) {
+  for (let i = RULERS.length - 1; i >= 0; i--) {
+    const r = RULERS[i];
+    if (aucYear >= r.aucStart && aucYear <= r.aucEnd) return r;
+  }
+  if (aucYear < 245) return RULERS[0];
+  if (aucYear < 727)
+    return {
+      name: "Senate / Consuls",
+      title: "Consules",
+      aucStart: aucYear,
+      aucEnd: aucYear,
+      era: "Republic"
+    };
+  if (aucYear < 1037)
+    return {
+      name: "Emperor",
+      title: "Imperator",
+      aucStart: aucYear,
+      aucEnd: aucYear,
+      era: "Principate"
+    };
+  return {
+    name: "Augustus",
+    title: "Dominus",
+    aucStart: aucYear,
+    aucEnd: aucYear,
+    era: "Dominate"
+  };
+}
+const STATUS_STYLES = {
+  Socii: {
+    fillColor: "#f5e6a3",
+    fillOpacity: 0.6,
+    color: "#c8aa30",
+    weight: 1.5
+  },
+  Foederati: {
+    fillColor: "#b8e6b8",
+    fillOpacity: 0.6,
+    color: "#3a8a3a",
+    weight: 1.5
+  },
+  "Client Kingdom": {
+    fillColor: "#d4b8e6",
+    fillOpacity: 0.6,
+    color: "#8a3ab8",
+    weight: 1.5
+  },
+  "Military Occupation": {
+    fillColor: "#f5a623",
+    fillOpacity: 0.7,
+    color: "#c0780a",
+    weight: 2
+  },
+  Provincia: {
+    fillColor: "#c0392b",
+    fillOpacity: 0.65,
+    color: "#8b0000",
+    weight: 1.5
+  },
+  Colonia: {
+    fillColor: "#8b0000",
+    fillOpacity: 0.75,
+    color: "#5a0000",
+    weight: 2
+  },
+  Municipium: {
+    fillColor: "#e74c3c",
+    fillOpacity: 0.6,
+    color: "#c0392b",
+    weight: 1
+  },
+  "Diocesan Province": {
+    fillColor: "#6b0020",
+    fillOpacity: 0.7,
+    color: "#3a0010",
+    weight: 1.5
+  },
+  Abandoned: {
+    fillColor: "#888888",
+    fillOpacity: 0.3,
+    color: "#555",
+    weight: 1
+  },
+  "Known World": {
+    fillColor: "#4a6fa5",
+    fillOpacity: 0.2,
+    color: "#2a4a85",
+    weight: 1
+  }
+};
 const PROVINCES = [
   {
+    id: "italia_socii",
+    romanName: "ITALIA (Socii)",
+    geoNames: [],
+    fallbackCoords: [
+      [44.5, 7],
+      [45.5, 9],
+      [46, 11],
+      [46.5, 13.5],
+      [45.5, 13.8],
+      [44, 12.5],
+      [43.5, 13.6],
+      [42, 14],
+      [41, 15.5],
+      [40.5, 16.5],
+      [40, 18],
+      [39, 17],
+      [38, 16],
+      [37.5, 15.5],
+      [38, 13],
+      [39, 14.5],
+      [40.5, 15],
+      [41, 13.5],
+      [42, 11.5],
+      [43, 10],
+      [43.5, 7.5]
+    ],
+    aucStart: 1,
+    aucEnd: 664,
+    status: "Socii",
+    areaSqKm: 301e3,
+    campaign: "Roman Founding / Italic Wars — Latin League",
+    description: "Italia as an alliance of Latin and Italic peoples (Socii) before the Social War (89 BC, AUC 664). Rome led but did not directly govern the peninsula."
+  },
+  {
     id: "italia",
-    name: "ITALIA",
-    category: "italy-core",
-    periods: [1, 2, 3, 4, 5, 6],
+    romanName: "ITALIA",
     geoNames: [
       "I",
       "II",
@@ -27987,15 +28340,18 @@ const PROVINCES = [
       [41, 13.5],
       [42, 11.5],
       [43, 10],
-      [43.5, 7.5],
-      [44, 7]
-    ]
+      [43.5, 7.5]
+    ],
+    aucStart: 664,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 301e3,
+    campaign: "Social War — Lex Julia (89 BC) grants Roman citizenship",
+    description: "The Italian peninsula — heartland of Roman civilization, fully integrated after the Social War. Encompassing the seven Augustan regions plus the Po Valley."
   },
   {
     id: "sicilia",
-    name: "SICILIA",
-    category: "italy-core",
-    periods: [2, 3, 4, 5, 6],
+    romanName: "SICILIA",
     geoNames: ["Sicilia"],
     fallbackCoords: [
       [38.3, 13],
@@ -28004,15 +28360,18 @@ const PROVINCES = [
       [36.8, 14.5],
       [37, 15.3],
       [37.5, 15.5],
-      [38.2, 15.6],
-      [38.3, 13]
-    ]
+      [38.2, 15.6]
+    ],
+    aucStart: 508,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 25711,
+    campaign: "First Punic War (264–241 BC)",
+    description: "Rome's first overseas province, seized from Carthage. Granary of the Republic."
   },
   {
     id: "sardinia",
-    name: "SARDINIA ET CORSICA",
-    category: "italy-core",
-    periods: [2, 3, 4, 5, 6],
+    romanName: "SARDINIA ET CORSICA",
     geoNames: ["Sardinia et Corsica"],
     fallbackCoords: [
       [41.2, 8.2],
@@ -28020,15 +28379,18 @@ const PROVINCES = [
       [39.8, 9.8],
       [39, 9],
       [38.9, 8.4],
-      [40, 8.1],
-      [41.2, 8.2]
-    ]
+      [40, 8.1]
+    ],
+    aucStart: 519,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 31257,
+    campaign: "Aftermath of First Punic War (238 BC)",
+    description: "Seized from Carthage. Combined province with Corsica from 227 BC."
   },
   {
     id: "hispania_tarraconensis",
-    name: "TARRACONENSIS",
-    category: "western",
-    periods: [2, 3, 4, 5, 6],
+    romanName: "TARRACONENSIS",
     geoNames: ["Tarraconensis"],
     fallbackCoords: [
       [43.5, -8],
@@ -28044,15 +28406,18 @@ const PROVINCES = [
       [37, -5],
       [38.5, -7],
       [39.5, -7.5],
-      [41, -8.5],
-      [43.5, -8]
-    ]
+      [41, -8.5]
+    ],
+    aucStart: 554,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 324e3,
+    campaign: "Second Punic War / Hispania Campaigns",
+    description: "Largest Iberian province spanning northeast and central Hispania."
   },
   {
     id: "hispania_baetica",
-    name: "BAETICA",
-    category: "western",
-    periods: [2, 3, 4, 5, 6],
+    romanName: "BAETICA",
     geoNames: ["Baetica"],
     fallbackCoords: [
       [37.5, -1.5],
@@ -28063,15 +28428,18 @@ const PROVINCES = [
       [38, -6],
       [38.5, -4.5],
       [39, -2.5],
-      [38, -1.5],
-      [37.5, -1.5]
-    ]
+      [38, -1.5]
+    ],
+    aucStart: 554,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 88e3,
+    campaign: "Hispania Ulterior division (197 BC)",
+    description: "Fertile southern Hispania along the Baetis (Guadalquivir) River."
   },
   {
     id: "lusitania",
-    name: "LUSITANIA",
-    category: "western",
-    periods: [3, 4, 5, 6],
+    romanName: "LUSITANIA",
     geoNames: ["Lusitania"],
     fallbackCoords: [
       [42, -8.8],
@@ -28083,15 +28451,18 @@ const PROVINCES = [
       [36.5, -8.5],
       [37.5, -9.5],
       [38.5, -9.5],
-      [40, -9],
-      [42, -8.8]
-    ]
+      [40, -9]
+    ],
+    aucStart: 657,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 91e3,
+    campaign: "Lusitanian War (155–139 BC)",
+    description: "Western Iberian province corresponding roughly to modern Portugal."
   },
   {
     id: "gallia_narbonensis",
-    name: "NARBONENSIS",
-    category: "western",
-    periods: [3, 4, 5, 6],
+    romanName: "NARBONENSIS",
     geoNames: ["Narbonensis"],
     fallbackCoords: [
       [43.5, 3],
@@ -28100,16 +28471,19 @@ const PROVINCES = [
       [44.5, 7],
       [43.5, 7.5],
       [43, 5.5],
-      [42.5, 3],
-      [43.5, 3]
-    ]
+      [42.5, 3]
+    ],
+    aucStart: 629,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 98e3,
+    campaign: "Southern Gaul Campaigns (125–121 BC)",
+    description: "Rome's first trans-Alpine province — 'Provincia' par excellence."
   },
   {
-    id: "gallia_lugdunensis",
-    name: "LUGDUNENSIS",
-    category: "western",
-    periods: [3, 4, 5, 6],
-    geoNames: ["Lugdunensis"],
+    id: "gallia_militaris",
+    romanName: "GALLIA (Occ.)",
+    geoNames: [],
     fallbackCoords: [
       [48.5, -3],
       [47.5, -4.5],
@@ -28120,14 +28494,46 @@ const PROVINCES = [
       [47, 5],
       [48.5, 4],
       [49.5, 2],
-      [48.5, -3]
-    ]
+      [50, 7],
+      [51, 4],
+      [51.5, 2.5],
+      [50.5, 1.5],
+      [50, 6],
+      [48.5, 8],
+      [47, 7.5]
+    ],
+    aucStart: 695,
+    aucEnd: 709,
+    status: "Military Occupation",
+    areaSqKm: 406e3,
+    campaign: "Caesar's Gallic Wars (58–50 BC) — active conquest phase",
+    description: "Transalpine Gaul under active military occupation during Caesar's campaigns (58–44 BC). Formalized as three provinces by Augustus in 27 BC (AUC 726)."
+  },
+  {
+    id: "gallia_lugdunensis",
+    romanName: "LUGDUNENSIS",
+    geoNames: ["Lugdunensis"],
+    fallbackCoords: [
+      [48.5, -3],
+      [47.5, -4.5],
+      [46, -2],
+      [44, -1],
+      [43, -1.5],
+      [43.5, 3],
+      [47, 5],
+      [48.5, 4],
+      [49.5, 2]
+    ],
+    aucStart: 709,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 188e3,
+    campaign: "Caesar's Gallic Wars (58–50 BC)",
+    description: "Central Gaul centered on Lugdunum (Lyon), capital of the Three Gauls."
   },
   {
     id: "gallia_belgica",
-    name: "BELGICA",
-    category: "western",
-    periods: [3, 4, 5, 6],
+    romanName: "BELGICA",
     geoNames: ["Belgica"],
     fallbackCoords: [
       [49.5, 2],
@@ -28137,15 +28543,18 @@ const PROVINCES = [
       [50, 7],
       [51, 4],
       [51.5, 2.5],
-      [50.5, 1.5],
-      [49.5, 2]
-    ]
+      [50.5, 1.5]
+    ],
+    aucStart: 709,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 12e4,
+    campaign: "Caesar's Gallic Wars (58–50 BC)",
+    description: "Northern Gaul between the Rhine and Seine. 'The Belgae are the bravest' — Caesar."
   },
   {
     id: "gallia_aquitania",
-    name: "AQUITANIA",
-    category: "western",
-    periods: [3, 4, 5, 6],
+    romanName: "AQUITANIA",
     geoNames: ["Aquitania"],
     fallbackCoords: [
       [44, -1],
@@ -28154,15 +28563,40 @@ const PROVINCES = [
       [45, -4],
       [43, -2],
       [42.5, 0],
-      [43, -1.5],
-      [44, -1]
-    ]
+      [43, -1.5]
+    ],
+    aucStart: 709,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 98e3,
+    campaign: "Caesar's Gallic Wars (58–50 BC)",
+    description: "Southwest Gaul from the Garonne to the Pyrenees."
+  },
+  {
+    id: "britannia_militaris",
+    romanName: "BRITANNIA (Occ.)",
+    geoNames: [],
+    fallbackCoords: [
+      [51, -5],
+      [51.5, -3],
+      [52.5, -1],
+      [53.5, -0.5],
+      [55, -1.5],
+      [55.5, -5.5],
+      [54, -5],
+      [53, -4.5],
+      [52, -5]
+    ],
+    aucStart: 796,
+    aucEnd: 800,
+    status: "Military Occupation",
+    areaSqKm: 9e4,
+    campaign: "Claudian Invasion (43–47 AD) — pre-province occupation phase",
+    description: "Britannia under active military occupation (43–47 AD) before formal organization as a province under Aulus Plautius."
   },
   {
     id: "britannia",
-    name: "BRITANNIA",
-    category: "western",
-    periods: [4, 5, 6],
+    romanName: "BRITANNIA",
     geoNames: ["Britannia"],
     fallbackCoords: [
       [51, -5],
@@ -28174,15 +28608,18 @@ const PROVINCES = [
       [55.5, -5.5],
       [54, -5],
       [53, -4.5],
-      [52, -5],
-      [51, -5]
-    ]
+      [52, -5]
+    ],
+    aucStart: 800,
+    aucEnd: 1170,
+    status: "Provincia",
+    areaSqKm: 13e4,
+    campaign: "Claudian Invasion (43 AD)",
+    description: "Island province north of Gallia. Hadrian's Wall marked the northern limit."
   },
   {
     id: "raetia",
-    name: "RAETIA",
-    category: "western",
-    periods: [4, 5, 6],
+    romanName: "RAETIA",
     geoNames: ["Raetia"],
     fallbackCoords: [
       [46.5, 7],
@@ -28191,15 +28628,18 @@ const PROVINCES = [
       [48, 12],
       [48.5, 10],
       [48, 8],
-      [47, 7.5],
-      [46.5, 7]
-    ]
+      [47, 7.5]
+    ],
+    aucStart: 749,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 48e3,
+    campaign: "Alpine Campaigns of Augustus (16–15 BC)",
+    description: "Alpine province protecting the passes between Italia and the Danube."
   },
   {
     id: "noricum",
-    name: "NORICUM",
-    category: "western",
-    periods: [4, 5, 6],
+    romanName: "NORICUM",
     geoNames: ["Noricum"],
     fallbackCoords: [
       [46, 11],
@@ -28208,15 +28648,18 @@ const PROVINCES = [
       [48, 13],
       [47.5, 15],
       [46.5, 15],
-      [46, 13.5],
-      [46, 11]
-    ]
+      [46, 13.5]
+    ],
+    aucStart: 749,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 4e4,
+    campaign: "Alpine Campaigns of Augustus (16–15 BC)",
+    description: "Alpine province rich in iron deposits, annexed peacefully."
   },
   {
     id: "pannonia_superior",
-    name: "PANNONIA SUP.",
-    category: "western",
-    periods: [4, 5, 6],
+    romanName: "PANNONIA SUP.",
     geoNames: ["Pannonia Superior"],
     fallbackCoords: [
       [46.5, 13.5],
@@ -28225,15 +28668,18 @@ const PROVINCES = [
       [47, 19],
       [47.5, 17],
       [48, 15],
-      [47.5, 13],
-      [46.5, 13.5]
-    ]
+      [47.5, 13]
+    ],
+    aucStart: 762,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 65e3,
+    campaign: "Pannonian Campaigns (35–9 BC)",
+    description: "Upper Danube frontier province — key zone between Italia and the Germanic border."
   },
   {
     id: "pannonia_inferior",
-    name: "PANNONIA INF.",
-    category: "western",
-    periods: [4, 5, 6],
+    romanName: "PANNONIA INF.",
     geoNames: ["Pannonia Inferior"],
     fallbackCoords: [
       [46, 16],
@@ -28243,15 +28689,18 @@ const PROVINCES = [
       [44, 19],
       [44.5, 18],
       [45, 17],
-      [46.5, 18],
-      [46, 16]
-    ]
+      [46.5, 18]
+    ],
+    aucStart: 820,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 55e3,
+    campaign: "Trajan's administrative reorganization",
+    description: "Lower Pannonia along the middle Danube, site of Aquincum (Budapest)."
   },
   {
     id: "dalmatia",
-    name: "DALMATIA",
-    category: "western",
-    periods: [3, 4, 5, 6],
+    romanName: "DALMATIA",
     geoNames: ["Dalmatia"],
     fallbackCoords: [
       [44.5, 13.8],
@@ -28264,15 +28713,18 @@ const PROVINCES = [
       [41, 17],
       [42, 17],
       [43, 15.5],
-      [43.5, 13.6],
-      [44.5, 13.8]
-    ]
+      [43.5, 13.6]
+    ],
+    aucStart: 706,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 106e3,
+    campaign: "Illyrian Wars (completed under Augustus)",
+    description: "Eastern Adriatic coast province — rugged Illyrian territory."
   },
   {
     id: "moesia_superior",
-    name: "MOESIA SUP.",
-    category: "eastern",
-    periods: [4, 5, 6],
+    romanName: "MOESIA SUP.",
     geoNames: ["Moesia Superior"],
     fallbackCoords: [
       [44.5, 20],
@@ -28280,15 +28732,18 @@ const PROVINCES = [
       [44, 24],
       [43, 24],
       [43, 22],
-      [44, 21],
-      [44.5, 20]
-    ]
+      [44, 21]
+    ],
+    aucStart: 798,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 88e3,
+    campaign: "Moesian Campaign (formalized 45 AD)",
+    description: "Upper Danube-Sava region, key province protecting the path to Macedonia."
   },
   {
     id: "moesia_inferior",
-    name: "MOESIA INF.",
-    category: "eastern",
-    periods: [4, 5, 6, 7],
+    romanName: "MOESIA INF.",
     geoNames: ["Moesia Inferior"],
     fallbackCoords: [
       [44, 24],
@@ -28297,15 +28752,18 @@ const PROVINCES = [
       [43.5, 29],
       [42.5, 28],
       [42.5, 26],
-      [43, 25],
-      [44, 24]
-    ]
+      [43, 25]
+    ],
+    aucStart: 851,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 72e3,
+    campaign: "Domitian's Dacian-Moesian Wars (86–88 AD)",
+    description: "Lower Danube province between the Balkans and the Black Sea."
   },
   {
     id: "dacia",
-    name: "DACIA",
-    category: "eastern",
-    periods: [4, 5],
+    romanName: "DACIA",
     geoNames: ["Dacia"],
     fallbackCoords: [
       [46, 20],
@@ -28317,30 +28775,77 @@ const PROVINCES = [
       [45.5, 25],
       [46.5, 25],
       [47, 23],
-      [47, 21],
-      [46, 20]
-    ]
+      [47, 21]
+    ],
+    aucStart: 859,
+    aucEnd: 1027,
+    status: "Provincia",
+    areaSqKm: 158e3,
+    campaign: "Trajan's Dacian Wars (101–102, 105–106 AD)",
+    description: "Transylvanian gold-rich province won by Trajan. Abandoned by Aurelian ca. 271 AD."
+  },
+  {
+    id: "dacia_abandoned",
+    romanName: "DACIA (Aband.)",
+    geoNames: [],
+    fallbackCoords: [
+      [46, 20],
+      [46, 25],
+      [45, 27],
+      [43.5, 29],
+      [44, 29],
+      [45.5, 28.5],
+      [45.5, 25],
+      [46.5, 25],
+      [47, 23],
+      [47, 21]
+    ],
+    aucStart: 1024,
+    aucEnd: 1229,
+    status: "Abandoned",
+    areaSqKm: 158e3,
+    campaign: "Aurelian Evacuation (271 AD) — Dacia abandoned to Visigoths",
+    description: "Dacia abandoned by Emperor Aurelian ca. 271 AD. Roman legions and civilians withdrawn south of the Danube. Territory yielded to Visigothic and Carpi peoples."
+  },
+  {
+    id: "thracia_client",
+    romanName: "THRACIA (Client)",
+    geoNames: [],
+    fallbackCoords: [
+      [42.5, 26],
+      [42, 28],
+      [41, 28.5],
+      [41.5, 26.5],
+      [42, 26]
+    ],
+    aucStart: 727,
+    aucEnd: 799,
+    status: "Client Kingdom",
+    areaSqKm: 45e3,
+    campaign: "Thracian client kingdom under Augustus — Odrysian dynasty",
+    description: "Thracia as a client kingdom under the Odrysian dynasty, aligned with Rome from Augustus. Formally annexed by Claudius in 46 AD (AUC 799)."
   },
   {
     id: "thracia",
-    name: "THRACIA",
-    category: "eastern",
-    periods: [4, 5, 6, 7],
+    romanName: "THRACIA",
     geoNames: ["Thracia"],
     fallbackCoords: [
       [42.5, 26],
       [42, 28],
       [41, 28.5],
       [41.5, 26.5],
-      [42, 26],
-      [42.5, 26]
-    ]
+      [42, 26]
+    ],
+    aucStart: 799,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 45e3,
+    campaign: "Annexation under Claudius (46 AD)",
+    description: "Former client kingdom. Key corridor between the Balkans and the Bosphorus."
   },
   {
     id: "macedonia",
-    name: "MACEDONIA",
-    category: "eastern",
-    periods: [2, 3, 4, 5, 6, 7],
+    romanName: "MACEDONIA",
     geoNames: ["Macedonia"],
     fallbackCoords: [
       [41, 21],
@@ -28349,35 +28854,39 @@ const PROVINCES = [
       [41.5, 26.5],
       [41, 28.5],
       [40, 26],
-      [40.5, 23],
-      [41, 21]
-    ]
+      [40.5, 23]
+    ],
+    aucStart: 607,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 55e3,
+    campaign: "Third Macedonian War (171–168 BC)",
+    description: "First Roman province in the Balkans, after defeating Perseus at Pydna (168 BC)."
   },
   {
     id: "achaea",
-    name: "ACHAIA",
-    category: "eastern",
-    periods: [2, 3, 4, 5, 6, 7],
+    romanName: "ACHAIA",
     geoNames: ["Achaia"],
     fallbackCoords: [
       [40, 22],
       [40, 26],
-      [40.5, 23],
       [38.5, 23.5],
       [37.5, 21.5],
       [36.5, 23],
       [37, 25],
       [38, 26.5],
-      [39, 26.5],
-      [40, 26],
-      [40, 22]
-    ]
+      [39, 26.5]
+    ],
+    aucStart: 607,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 5e4,
+    campaign: "Achaean War — Corinth destroyed (146 BC)",
+    description: "Roman province encompassing mainland Greece."
   },
   {
     id: "asia",
-    name: "PROVINCIA ASIA",
-    category: "eastern",
-    periods: [2, 3, 4, 5, 6, 7],
+    romanName: "PROVINCIA ASIA",
     geoNames: ["Asia"],
     fallbackCoords: [
       [39, 26.5],
@@ -28387,15 +28896,18 @@ const PROVINCES = [
       [42, 30],
       [40, 33],
       [39, 29],
-      [38, 27],
-      [39, 26.5]
-    ]
+      [38, 27]
+    ],
+    aucStart: 621,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 18e4,
+    campaign: "Bequest of Attalus III of Pergamon (133 BC)",
+    description: "Wealthiest Roman province — home of Ephesus, Smyrna, and Pergamon."
   },
   {
     id: "bithynia_pontus",
-    name: "BITHYNIA ET PONTUS",
-    category: "eastern",
-    periods: [3, 4, 5, 6, 7],
+    romanName: "BITHYNIA ET PONTUS",
     geoNames: ["Bithynia et Pontus"],
     fallbackCoords: [
       [40, 28.5],
@@ -28407,15 +28919,18 @@ const PROVINCES = [
       [40, 35],
       [40, 33],
       [42, 30],
-      [41.5, 28],
-      [40, 28.5]
-    ]
+      [41.5, 28]
+    ],
+    aucStart: 621,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 95e3,
+    campaign: "Bithynian Bequest (74 BC) / Pompey's Eastern Settlement",
+    description: "Northern Anatolian province along the Black Sea coast."
   },
   {
     id: "galatia",
-    name: "GALATIA",
-    category: "eastern",
-    periods: [3, 4, 5, 6, 7],
+    romanName: "GALATIA",
     geoNames: ["Galatia et Cappadocia"],
     fallbackCoords: [
       [38, 30],
@@ -28425,17 +28940,19 @@ const PROVINCES = [
       [38, 38],
       [37, 36.5],
       [37, 34],
-      [38, 32],
-      [38, 30]
-    ]
+      [38, 32]
+    ],
+    aucStart: 728,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 78e3,
+    campaign: "Annexation after Amyntas' death (25 BC)",
+    description: "Central Anatolian plateau settled by Galatian Celts, made province by Augustus."
   },
   {
     id: "cappadocia",
-    name: "CAPPADOCIA",
-    category: "eastern",
-    periods: [4, 5, 6, 7],
+    romanName: "CAPPADOCIA",
     geoNames: [],
-    // combined with Galatia in GeoJSON
     fallbackCoords: [
       [38, 35],
       [40, 35],
@@ -28443,15 +28960,18 @@ const PROVINCES = [
       [41.5, 40],
       [40.5, 42],
       [39, 40],
-      [38, 38],
-      [38, 35]
-    ]
+      [38, 38]
+    ],
+    aucStart: 790,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 8e4,
+    campaign: "Annexation by Tiberius (17 AD)",
+    description: "Eastern Anatolian province, key buffer against Parthia."
   },
   {
     id: "cilicia",
-    name: "CILICIA",
-    category: "eastern",
-    periods: [3, 4, 5, 6, 7],
+    romanName: "CILICIA",
     geoNames: ["Cilicia"],
     fallbackCoords: [
       [37, 35],
@@ -28460,15 +28980,18 @@ const PROVINCES = [
       [37, 37],
       [36.5, 36],
       [36, 34],
-      [36, 33],
-      [37, 35]
-    ]
+      [36, 33]
+    ],
+    aucStart: 687,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 4e4,
+    campaign: "Pompey's Cilician Campaign (67 BC)",
+    description: "Southern Anatolian coastal province. Cicero governed here."
   },
   {
     id: "syria",
-    name: "SYRIA",
-    category: "eastern",
-    periods: [3, 4, 5, 6, 7],
+    romanName: "SYRIA",
     geoNames: ["Syria"],
     fallbackCoords: [
       [36.5, 36],
@@ -28477,15 +29000,38 @@ const PROVINCES = [
       [35, 40],
       [33.5, 36.5],
       [34, 36],
-      [34.5, 35.5],
-      [36.5, 36]
-    ]
+      [34.5, 35.5]
+    ],
+    aucStart: 691,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 185e3,
+    campaign: "Pompey's Eastern Campaign (66–63 BC)",
+    description: "Richest eastern province. Antioch served as eastern imperial capital."
+  },
+  {
+    id: "judaea_client",
+    romanName: "IUDAEA (Client)",
+    geoNames: [],
+    fallbackCoords: [
+      [33.5, 34.5],
+      [33.5, 36.5],
+      [32.5, 35.5],
+      [31.5, 34.5],
+      [31, 35],
+      [31, 34],
+      [32, 34]
+    ],
+    aucStart: 691,
+    aucEnd: 759,
+    status: "Client Kingdom",
+    areaSqKm: 22e3,
+    campaign: "Pompey's Jerusalem (63 BC) — Herodian client kingdom",
+    description: "Judaea as a client kingdom under the Hasmonean then Herodian dynasties (63 BC – 6 AD). Herod the Great ruled as rex socius under Augustus."
   },
   {
     id: "judaea",
-    name: "IUDAEA",
-    category: "eastern",
-    periods: [3, 4, 5, 6, 7],
+    romanName: "IUDAEA",
     geoNames: ["Iudaea"],
     fallbackCoords: [
       [33.5, 34.5],
@@ -28494,15 +29040,18 @@ const PROVINCES = [
       [31.5, 34.5],
       [31, 35],
       [31, 34],
-      [32, 34],
-      [33.5, 34.5]
-    ]
+      [32, 34]
+    ],
+    aucStart: 759,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 22e3,
+    campaign: "Pompey's siege of Jerusalem (63 BC) / Jewish Wars (66–73 AD)",
+    description: "Contested eastern province, directly administered from 6 AD. Jewish revolts (66–73, 132–135 AD) reshaped it into Syria Palaestina."
   },
   {
     id: "arabia_petraea",
-    name: "ARABIA",
-    category: "eastern",
-    periods: [4],
+    romanName: "ARABIA",
     geoNames: ["Arabia"],
     fallbackCoords: [
       [30, 37],
@@ -28510,15 +29059,18 @@ const PROVINCES = [
       [31, 35],
       [29, 34.8],
       [27, 34],
-      [29, 35.5],
-      [30, 37]
-    ]
+      [29, 35.5]
+    ],
+    aucStart: 859,
+    aucEnd: 980,
+    status: "Provincia",
+    areaSqKm: 5e4,
+    campaign: "Trajan's annexation of the Nabataean Kingdom (106 AD)",
+    description: "Province encompassing the Nabataean Kingdom — incense and spice trade routes."
   },
   {
     id: "mesopotamia",
-    name: "ARM. MESOPOTAMIA",
-    category: "eastern",
-    periods: [4],
+    romanName: "MESOPOTAMIA",
     geoNames: ["Armenia Mesopotamia"],
     fallbackCoords: [
       [37.5, 42],
@@ -28529,15 +29081,18 @@ const PROVINCES = [
       [33, 42],
       [34, 40.5],
       [35, 40],
-      [36, 41],
-      [37.5, 42]
-    ]
+      [36, 41]
+    ],
+    aucStart: 869,
+    aucEnd: 870,
+    status: "Provincia",
+    areaSqKm: 18e4,
+    campaign: "Trajan's Parthian Campaign (114–116 AD)",
+    description: "Briefly held by Trajan. Abandoned by Hadrian in 117 AD."
   },
   {
     id: "cyrenaica",
-    name: "CRETA ET CYRENE",
-    category: "african",
-    periods: [2, 3, 4, 5, 6, 7],
+    romanName: "CRETA ET CYRENE",
     geoNames: ["Creta et Cyrene"],
     fallbackCoords: [
       [31.5, 20],
@@ -28547,15 +29102,18 @@ const PROVINCES = [
       [29, 25],
       [27, 24],
       [27, 22],
-      [29, 20],
-      [31.5, 20]
-    ]
+      [29, 20]
+    ],
+    aucStart: 700,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 85e3,
+    campaign: "Cyrene bequest (74 BC) / Crete subjugated (67 BC)",
+    description: "Combined Libyan-Cretan province. Cyrene — intellectual capital of Greek Africa."
   },
   {
     id: "africa_proconsularis",
-    name: "AFRICA PROCONS.",
-    category: "african",
-    periods: [2, 3, 4, 5, 6],
+    romanName: "AFRICA PROCONS.",
     geoNames: ["Africa Proconsularis"],
     fallbackCoords: [
       [37, 10],
@@ -28563,15 +29121,40 @@ const PROVINCES = [
       [34.5, 8],
       [33, 8],
       [33, 11.5],
-      [35, 10.5],
-      [37, 10]
-    ]
+      [35, 10.5]
+    ],
+    aucStart: 607,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 12e4,
+    campaign: "Third Punic War — Destruction of Carthage (146 BC)",
+    description: "Established on the ruins of Carthage. Supplied a third of Rome's grain."
+  },
+  {
+    id: "numidia_client",
+    romanName: "NUMIDIA (Client)",
+    geoNames: [],
+    fallbackCoords: [
+      [35, 0],
+      [35.5, -2],
+      [33, -5],
+      [31.5, -2],
+      [30.5, 3],
+      [30, 8],
+      [33, 8],
+      [34.5, 8],
+      [35, 5]
+    ],
+    aucStart: 607,
+    aucEnd: 649,
+    status: "Client Kingdom",
+    areaSqKm: 2e5,
+    campaign: "Numidia allied after Third Punic War — client kingdom",
+    description: "Numidia as a client kingdom after Carthage's destruction (146 BC). Massinissa and his successors ruled as rex socius until Jugurtha's war forced full annexation."
   },
   {
     id: "numidia",
-    name: "NUMIDIA",
-    category: "african",
-    periods: [3, 4, 5, 6],
+    romanName: "NUMIDIA",
     geoNames: ["Numidia"],
     fallbackCoords: [
       [35, 0],
@@ -28582,15 +29165,18 @@ const PROVINCES = [
       [30, 8],
       [33, 8],
       [34.5, 8],
-      [35, 5],
-      [35, 0]
-    ]
+      [35, 5]
+    ],
+    aucStart: 649,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 2e5,
+    campaign: "Jugurthine War (112–105 BC)",
+    description: "North African province west of Carthage. Won by Marius after the Jugurthine War."
   },
   {
     id: "mauretania_caesariensis",
-    name: "MAURETANIA CAES.",
-    category: "african",
-    periods: [3, 4, 5, 6],
+    romanName: "MAURETANIA CAES.",
     geoNames: ["Mauretania Caesariensis"],
     fallbackCoords: [
       [35, -5],
@@ -28600,15 +29186,18 @@ const PROVINCES = [
       [35, 3],
       [33, 3],
       [31, -2],
-      [32, -5],
-      [35, -5]
-    ]
+      [32, -5]
+    ],
+    aucStart: 794,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 26e4,
+    campaign: "Annexation of Mauretania by Claudius (40–44 AD)",
+    description: "Eastern half of the former Mauretanian kingdom, capital at Caesarea."
   },
   {
     id: "mauretania_tingitana",
-    name: "MAURETANIA TING.",
-    category: "african",
-    periods: [3, 4, 5, 6],
+    romanName: "MAURETANIA TING.",
     geoNames: ["Mauretania Tingitana"],
     fallbackCoords: [
       [35.5, -6],
@@ -28619,30 +29208,36 @@ const PROVINCES = [
       [30, -5],
       [31, -8],
       [34, -9],
-      [35.8, -6.5],
-      [35.5, -6]
-    ]
+      [35.8, -6.5]
+    ],
+    aucStart: 794,
+    aucEnd: 1170,
+    status: "Provincia",
+    areaSqKm: 14e4,
+    campaign: "Annexation of Mauretania by Claudius (40–44 AD)",
+    description: "Western Mauretania, capital at Tingis (Tangier). Most isolated Roman province."
   },
   {
     id: "epirus",
-    name: "EPIRUS",
-    category: "eastern",
-    periods: [2, 3, 4, 5, 6],
+    romanName: "EPIRUS",
     geoNames: ["Epirus"],
     fallbackCoords: [
       [39, 20],
       [40, 21],
       [41, 21],
       [41, 19],
-      [40, 18],
-      [39, 20]
-    ]
+      [40, 18]
+    ],
+    aucStart: 585,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 19e3,
+    campaign: "Aemilius Paullus' destruction of Epirus (167 BC)",
+    description: "Northwestern Greek province, site of Caesar's confrontation with Pompey."
   },
   {
     id: "aegyptus",
-    name: "AEGYPTUS",
-    category: "african",
-    periods: [3, 4, 5, 6, 7],
+    romanName: "AEGYPTUS",
     geoNames: ["Aegyptus"],
     fallbackCoords: [
       [31.5, 25],
@@ -28654,368 +29249,455 @@ const PROVINCES = [
       [22, 32],
       [24, 30],
       [27, 27],
-      [29, 25],
-      [31.5, 25]
-    ]
+      [29, 25]
+    ],
+    aucStart: 724,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 1001e3,
+    campaign: "Battle of Actium — Death of Antony and Cleopatra (31 BC)",
+    description: "Imperial breadbasket. Augustus treated Egypt as personal property — senators banned without permission."
   },
   {
     id: "cyprus",
-    name: "CYPRUS",
-    category: "eastern",
-    periods: [3, 4, 5, 6, 7],
+    romanName: "CYPRUS",
     geoNames: ["Cyprus"],
     fallbackCoords: [
       [35, 33],
       [35.5, 34.5],
       [35, 34.5],
-      [34.5, 33.5],
-      [35, 33]
-    ]
+      [34.5, 33.5]
+    ],
+    aucStart: 688,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 9251,
+    campaign: "Publius Clodius seizure from Ptolemies (58 BC)",
+    description: "Eastern Mediterranean island, copper-producing province."
   },
   {
     id: "lycia",
-    name: "LYCIA ET PAMPHYLIA",
-    category: "eastern",
-    periods: [4, 5, 6, 7],
+    romanName: "LYCIA ET PAMPHYLIA",
     geoNames: ["Lycia et Pamphylia"],
     fallbackCoords: [
       [37, 29],
       [37.5, 30],
       [36.5, 32],
-      [36, 30],
-      [37, 29]
-    ]
+      [36, 30]
+    ],
+    aucStart: 796,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 28e3,
+    campaign: "Claudian annexation (43 AD)",
+    description: "Southern Anatolian coastal province. Home of the Lycian League."
   },
   {
     id: "germ_inferior",
-    name: "GERM. INFERIOR",
-    category: "western",
-    periods: [4, 5, 6],
+    romanName: "GERM. INFERIOR",
     geoNames: ["Germania Inferior"],
     fallbackCoords: [
       [50, 6],
       [51.5, 6],
       [52, 8],
       [51, 8],
-      [50, 7],
-      [50, 6]
-    ]
+      [50, 7]
+    ],
+    aucStart: 757,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 38e3,
+    campaign: "Rhine Frontier Establishment by Drusus (12 BC)",
+    description: "Lower Rhine frontier province guarding the Germanic border."
   },
   {
     id: "germ_superior",
-    name: "GERM. SUPERIOR",
-    category: "western",
-    periods: [4, 5, 6],
+    romanName: "GERM. SUPERIOR",
     geoNames: ["Germania Superior"],
     fallbackCoords: [
       [47.5, 7.5],
       [48.5, 8],
       [49, 9],
       [48.5, 10],
-      [47.5, 9.5],
-      [47.5, 7.5]
-    ]
+      [47.5, 9.5]
+    ],
+    aucStart: 757,
+    aucEnd: 1229,
+    status: "Provincia",
+    areaSqKm: 45e3,
+    campaign: "Rhine Frontier Establishment by Drusus (12 BC)",
+    description: "Upper Rhine province from Basilia (Basel) to Mogontiacum (Mainz)."
+  },
+  // ─── Foederati — Visigoth settlement in Moesia (376 AD, AUC 1129) ──────────
+  {
+    id: "moesia_foederati",
+    romanName: "MOESIA (Foederati)",
+    geoNames: [],
+    fallbackCoords: [
+      [44.5, 20],
+      [45, 22],
+      [44, 24],
+      [43, 24],
+      [43, 22],
+      [44, 21],
+      [44, 24],
+      [45.5, 28.5],
+      [44, 29],
+      [43.5, 29],
+      [42.5, 28],
+      [42.5, 26]
+    ],
+    aucStart: 1129,
+    aucEnd: 1229,
+    status: "Foederati",
+    areaSqKm: 13e4,
+    campaign: "Visigoth Foedus (376 AD) — Adrianople 378 AD / Theodosius Treaty",
+    description: "Visigoths settled in Moesia as Foederati (treaty-bound allies) under Emperor Valens in 376 AD. Led to Battle of Adrianople (378 AD) and Theodosius' foedus granting them land in exchange for military service."
+  },
+  // ─── Socii — Etruscan confederation before Latin dominance ────────────────
+  {
+    id: "etruria_socii",
+    romanName: "ETRURIA (Socii)",
+    geoNames: [],
+    fallbackCoords: [
+      [43.5, 10],
+      [44, 11],
+      [44, 12.5],
+      [43, 12],
+      [42, 12],
+      [41.5, 12],
+      [42, 11],
+      [42.5, 10.5]
+    ],
+    aucStart: 245,
+    aucEnd: 450,
+    status: "Socii",
+    areaSqKm: 25e3,
+    campaign: "Etruscan-Roman Wars / alliance (509–300 BC)",
+    description: "Etruria as a loose confederation of allied city-states (Socii) with Rome during the early Republic. Etruscan cities progressively lost independence through the 4th–3rd century BC wars."
   },
   {
-    id: "alpes_poeninae",
-    name: "ALPES GRAIAE",
-    category: "western",
-    periods: [4, 5, 6],
-    geoNames: ["Alpes Graiae et Poeninae"],
+    id: "samnium_socii",
+    romanName: "SAMNIUM (Socii)",
+    geoNames: [],
     fallbackCoords: [
-      [45.5, 6.5],
-      [46.5, 7],
-      [46, 7.5],
-      [45, 7],
-      [45.5, 6.5]
-    ]
+      [41.5, 14],
+      [41, 15.5],
+      [40.5, 16],
+      [40, 15.5],
+      [40, 14.5],
+      [41, 14]
+    ],
+    aucStart: 340,
+    aucEnd: 664,
+    status: "Socii",
+    areaSqKm: 14e3,
+    campaign: "Samnite Wars (343–290 BC) — forced Socii alliance",
+    description: "Samnium as allied territory (Socii) after the three Samnite Wars. Samnites retained internal governance but provided troops to Rome until the Social War (89 BC)."
+  }
+];
+const KNOWN_WORLD_REGIONS = [
+  {
+    id: "parthia",
+    romanName: "PARTHIA / PERSIA",
+    coordinates: [
+      [36, 40],
+      [38, 44],
+      [38, 48],
+      [36, 52],
+      [32, 56],
+      [28, 58],
+      [28, 52],
+      [30, 44],
+      [32, 40],
+      [34, 38]
+    ],
+    description: "The Parthian Empire — Rome's great eastern rival. Never conquered."
   },
   {
-    id: "alpes_cottiae",
-    name: "ALPES COTTIAE",
-    category: "western",
-    periods: [4, 5, 6],
-    geoNames: ["Alpes Cottiae"],
-    fallbackCoords: [
-      [44.5, 6.5],
-      [45.5, 7],
-      [45, 7.5],
-      [44, 7],
-      [44.5, 6.5]
-    ]
+    id: "germania",
+    romanName: "GERMANIA LIBERA",
+    coordinates: [
+      [48.5, 10],
+      [50, 14],
+      [52, 14],
+      [54, 12],
+      [56, 10],
+      [55, 8],
+      [53, 8],
+      [51.5, 6],
+      [50, 7],
+      [48.5, 8]
+    ],
+    description: "Free Germanic tribes. Expansion halted after Teutoburg Forest (9 AD)."
   },
   {
-    id: "alpes_maritimae",
-    name: "ALPES MARITIMAE",
-    category: "western",
-    periods: [4, 5, 6],
-    geoNames: ["Alpes Maritimae"],
-    fallbackCoords: [
-      [43.5, 6.5],
-      [44.5, 7],
-      [44, 7.5],
-      [43.5, 7],
-      [43.5, 6.5]
-    ]
+    id: "caledonia",
+    romanName: "CALEDONIA",
+    coordinates: [
+      [55, -1.5],
+      [56, -3.5],
+      [57, -4],
+      [58.5, -4],
+      [58.5, -2],
+      [57, -1.5]
+    ],
+    description: "Scottish highlands — never conquered. Hadrian's Wall was the limit."
+  },
+  {
+    id: "scythia",
+    romanName: "SCYTHIA / SARMATIA",
+    coordinates: [
+      [46, 32],
+      [48, 36],
+      [48, 42],
+      [46, 48],
+      [44, 50],
+      [42, 48],
+      [44, 42],
+      [44, 36],
+      [46, 32]
+    ],
+    description: "Pontic steppe nomads — perpetual pressure on the Danube frontier."
+  },
+  {
+    id: "arabia_felix",
+    romanName: "ARABIA FELIX",
+    coordinates: [
+      [15, 42],
+      [12, 44],
+      [12, 50],
+      [18, 56],
+      [24, 56],
+      [28, 52],
+      [28, 44],
+      [22, 40]
+    ],
+    description: "The prosperous Arabian peninsula — incense trade, never conquered."
   }
 ];
 const CITIES = [
   {
-    id: "rome",
+    id: "roma",
     lat: 41.9,
     lng: 12.5,
-    name: "Rome",
-    periods: [0, 1, 2, 3, 4, 5, 6, 7]
+    romanName: "ROMA",
+    aucStart: 1,
+    aucEnd: 1229,
+    isCapital: true
   },
   {
-    id: "carthage",
+    id: "carthago",
     lat: 36.85,
     lng: 10.3,
-    name: "Carthage",
-    periods: [2, 3, 4, 5]
+    romanName: "CARTHAGO",
+    aucStart: 400,
+    aucEnd: 900
   },
   {
-    id: "athens",
+    id: "athenae",
     lat: 37.97,
     lng: 23.73,
-    name: "Athens",
-    periods: [2, 3, 4, 5, 6]
+    romanName: "ATHENAE",
+    aucStart: 500,
+    aucEnd: 1229
   },
   {
-    id: "jerusalem",
+    id: "hierosolyma",
     lat: 31.77,
     lng: 35.23,
-    name: "Jerusalem",
-    periods: [3, 4, 5, 6, 7]
+    romanName: "HIEROSOLYMA",
+    aucStart: 691,
+    aucEnd: 1229
   },
   {
-    id: "alexandria",
+    id: "alexandreia",
     lat: 31.2,
     lng: 29.9,
-    name: "Alexandria",
-    periods: [3, 4, 5, 6, 7]
+    romanName: "ALEXANDREIA",
+    aucStart: 540,
+    aucEnd: 1229
   },
   {
     id: "londinium",
     lat: 51.51,
     lng: -0.12,
-    name: "Londinium",
-    periods: [4, 5, 6]
+    romanName: "LONDINIUM",
+    aucStart: 796,
+    aucEnd: 1170
   },
   {
-    id: "constantinople",
+    id: "constantinopolis",
     lat: 41.01,
     lng: 28.98,
-    name: "Constantinople",
-    periods: [4, 5, 6, 7]
+    romanName: "CONSTANTINOPOLIS",
+    aucStart: 1083,
+    aucEnd: 1229
   },
   {
-    id: "antioch",
+    id: "antiochia",
     lat: 36.2,
     lng: 36.15,
-    name: "Antioch",
-    periods: [3, 4, 5, 6, 7]
+    romanName: "ANTIOCHIA",
+    aucStart: 691,
+    aucEnd: 1229
+  },
+  {
+    id: "lugdunum",
+    lat: 45.75,
+    lng: 4.85,
+    romanName: "LUGDUNUM",
+    aucStart: 743,
+    aucEnd: 1229
+  },
+  {
+    id: "aquincum",
+    lat: 47.5,
+    lng: 19.05,
+    romanName: "AQUINCUM",
+    aucStart: 780,
+    aucEnd: 1200
   }
 ];
-const PERIODS = [
-  {
-    label: "753 BC",
-    era: "Monarchy",
-    eraClass: "era-monarchy",
-    title: "Kingdom of Rome (753–509 BC)",
-    desc: "Rome is nothing more than a small city-state on the banks of the Tiber River, ruled by kings. In 753 BC, the city itself IS the entire territory — no provinces, no peninsula control. The traditional founding date is based on legend; archaeology confirms a hilltop settlement from roughly this period.",
-    stats: {
-      pop: "~10,000–30,000",
-      area: "~5 sq mi (city only)",
-      gov: "Monarchy"
-    },
-    prompt: "If you ruled a small city surrounded by powerful neighbors, what would you need to survive and grow?",
-    cityIds: ["rome"]
-  },
-  {
-    label: "350 BC",
-    era: "Early Republic",
-    eraClass: "era-republic",
-    title: "Republic Expands in Italy (509–264 BC)",
-    desc: "After overthrowing the monarchy (509 BC), Rome establishes a republic and gradually conquers most of the Italian Peninsula through alliances and military campaigns. Sicily has not yet been taken — the First Punic War begins in 264 BC. Roman citizenship is extended to some conquered peoples, building loyalty and manpower.",
-    stats: {
-      pop: "~1 million (Italy)",
-      area: "~50,000 sq mi",
-      gov: "Republic"
-    },
-    prompt: "Rome offered some conquered peoples citizenship. Why might this work better than pure military force?",
-    cityIds: ["rome"]
-  },
-  {
-    label: "146 BC",
-    era: "Punic Wars Era",
-    eraClass: "era-republic",
-    title: "Rome Defeats Carthage (264–146 BC)",
-    desc: "Three wars with Carthage transform Rome from an Italian power into the dominant Mediterranean force. Rome gains Sicily, Sardinia, Corsica, most of Iberia, and destroys Carthage in 146 BC. In the same year, Rome conquers Greece (Macedonia, Achaia). Gaul and Numidia are not yet Roman provinces — Caesar won't cross into Gaul for another century.",
-    stats: { pop: "~4 million", area: "~250,000 sq mi", gov: "Republic" },
-    prompt: "Winning the Punic Wars gave Rome enormous territory. What new challenges might come with controlling so much land?",
-    cityIds: ["rome", "carthage", "athens"]
-  },
-  {
-    label: "44 BC",
-    era: "Late Republic",
-    eraClass: "era-republic",
-    title: "Expansion and Crisis (146–27 BC)",
-    desc: "Rome conquers the eastern Mediterranean: Anatolia, the Levant, and Egypt. But internal conflict tears the Republic apart—civil wars, political assassinations, and power struggles between generals. Julius Caesar is assassinated in 44 BC.",
-    stats: {
-      pop: "~20 million",
-      area: "~750,000 sq mi",
-      gov: "Republic (collapsing)"
-    },
-    prompt: "The Republic's government was designed for a city-state, not an empire. Why might that be a problem?",
-    cityIds: [
-      "rome",
-      "carthage",
-      "athens",
-      "jerusalem",
-      "alexandria",
-      "antioch"
-    ]
-  },
-  {
-    label: "117 AD",
-    era: "Pax Romana",
-    eraClass: "era-empire",
-    title: "Greatest Extent Under Trajan (27 BC–180 AD)",
-    desc: "Augustus establishes the Empire (27 BC). For roughly 200 years, the Pax Romana brings relative peace, expanded trade, and cultural achievement. Under Trajan (117 AD), Rome reaches its maximum size—from Britain to Mesopotamia. Population: an estimated 60–70 million across three continents.",
-    stats: {
-      pop: "~60–70 million",
-      area: "~1.93 million sq mi",
-      gov: "Empire (Principate)"
-    },
-    prompt: "The Pax Romana brought prosperity—but who benefited most? Who was left out? Can peace and inequality coexist?",
-    cityIds: [
-      "rome",
-      "carthage",
-      "athens",
-      "jerusalem",
-      "alexandria",
-      "londinium",
-      "constantinople",
-      "antioch"
-    ]
-  },
-  {
-    label: "270 AD",
-    era: "Crisis",
-    eraClass: "era-decline",
-    title: "Crisis of the Third Century (180–284 AD)",
-    desc: "After Marcus Aurelius (d. 180 AD), the empire enters military anarchy and economic collapse. Over 25 emperors in 50 years. Inflation spirals as emperors debase coinage. Mesopotamia and Arabia Petraea are lost to Persia. The Gallic Empire (260–274 AD) briefly splits off the western provinces, but Aurelian reconquers them by 274 AD. Dacia is on the verge of abandonment.",
-    stats: {
-      pop: "~50 million (declining)",
-      area: "~1.7 million sq mi",
-      gov: "Military anarchy"
-    },
-    prompt: "What happens to a society when leadership is unstable and the economy collapses? Where do we see this pattern today?",
-    cityIds: ["rome", "athens", "alexandria", "antioch"]
-  },
-  {
-    label: "350 AD",
-    era: "Division",
-    eraClass: "era-decline",
-    title: "Divided Empire (284–395 AD)",
-    desc: "Diocletian splits the empire into East and West (284 AD). Constantine legalizes Christianity (313 AD) and founds Constantinople (330 AD). Dacia, Mesopotamia, and Arabia have been permanently lost. The empire is increasingly divided: a prosperous East and a weakening West under constant military pressure.",
-    stats: {
-      pop: "~45 million",
-      area: "~1.5 million sq mi",
-      gov: "Divided Empire (East/West)"
-    },
-    prompt: "Why might splitting the empire help with governing? What might it cost in the long run?",
-    cityIds: ["rome", "constantinople", "alexandria", "jerusalem", "antioch"]
-  },
-  {
-    label: "476 AD",
-    era: "Fall of the West",
-    eraClass: "era-decline",
-    title: "End of the Western Empire (395–476 AD)",
-    desc: "Germanic groups overrun western provinces. Visigoths sack Rome (410 AD), Vandals sack Rome (455 AD). In 476 AD, the last Western emperor is deposed. The Western Roman Empire ends—but the Eastern (Byzantine) Empire survives for nearly 1,000 more years.",
-    stats: {
-      pop: "~25–30 million (East)",
-      area: "~650,000 sq mi (East)",
-      gov: "West: collapsed / East: Byzantine Empire"
-    },
-    prompt: "The Western Empire fell, but the Eastern survived 1,000 more years. What does this tell us about why empires fall—and persist?",
-    cityIds: ["constantinople", "alexandria", "jerusalem", "antioch"]
-  }
+const TIMELINE_EVENTS = [
+  { auc: 1, label: "Founding" },
+  { auc: 245, label: "Republic" },
+  { auc: 490, label: "1st Punic" },
+  { auc: 607, label: "Carthage" },
+  { auc: 709, label: "Caesar" },
+  { auc: 727, label: "Augustus" },
+  { auc: 859, label: "Trajan" },
+  { auc: 1037, label: "Diocletian" },
+  { auc: 1083, label: "Byzantium" },
+  { auc: 1229, label: "Fall" }
 ];
-const CATEGORY_STYLES = {
-  "italy-core": {
-    fillColor: "#8B0000",
-    fillOpacity: 0.65,
-    color: "#cc0000",
-    weight: 2
-  },
-  western: {
-    fillColor: "#c0392b",
-    fillOpacity: 0.55,
-    color: "#e74c3c",
-    weight: 1.5
-  },
-  eastern: {
-    fillColor: "#8B6914",
-    fillOpacity: 0.55,
-    color: "#d4af37",
-    weight: 1.5
-  },
-  african: {
-    fillColor: "#6B238E",
-    fillOpacity: 0.55,
-    color: "#9b59b6",
-    weight: 1.5
+function getEraPhase(y) {
+  if (y < 245) return "Kingdom";
+  if (y < 727) return "Republic";
+  if (y < 1037) return "Principate";
+  return "Dominate";
+}
+function getAdminPhase(aucYear) {
+  if (aucYear < 245) {
+    if (aucYear <= 38)
+      return "Rex Romulus — Regal Period: Comitia Curiata in session";
+    if (aucYear <= 93)
+      return "Rex Numa — Regal Period: Pontifical calendar established";
+    if (aucYear <= 114)
+      return "Rex Tullus — Regal Period: Military expansion / Alba Longa";
+    if (aucYear <= 138)
+      return "Rex Ancus — Regal Period: Ostia founded / Latin expansion";
+    if (aucYear <= 176)
+      return "Rex Tarquinius Priscus — Regal Period: Circus Maximus / Cloaca Maxima";
+    if (aucYear <= 219)
+      return "Rex Servius Tullius — Regal Period: Census / tribal reforms";
+    return "Rex Tarquinius Superbus — Regal Period: Tyranny preceding Republic";
   }
-};
-const DEFAULT_STYLE = {
-  fillColor: "#666666",
-  fillOpacity: 0.3,
-  color: "#888888",
-  weight: 1
-};
+  if (aucYear < 727) {
+    const nearCampaign = PROVINCES.some(
+      (p) => Math.abs(p.aucStart - aucYear) <= 5
+    );
+    if (aucYear < 490) {
+      if (aucYear < 300)
+        return "Early Republic — Kal. Ian.: Consular Year Opens; Conflict of the Orders";
+      return "Middle Republic — Senate in Session; Samnite / Latin Wars";
+    }
+    if (aucYear < 607) {
+      return nearCampaign ? "Campaigning Season (Militia) — Active Punic / Macedonian War" : "Senate in Session (Kal. Ian.) — Consular Year; Punic War era";
+    }
+    if (aucYear < 664) {
+      return nearCampaign ? "Campaigning Season — Provincial War or Conquest" : "Senate in Session — Consular Year; Post-Carthage Republic";
+    }
+    if (aucYear < 710) {
+      return nearCampaign ? "Campaigning Season (Militia) — Caesar's Campaigns / Civil War" : "Senate in Session (Kal. Ian.) — Late Republic; Gracchan Reforms era";
+    }
+    return "Transitional Phase — Triumvirate / End of Republic";
+  }
+  if (aucYear < 1037) {
+    if (aucYear < 780)
+      return "Principate — Augustan Settlement; Kal. Ian.: Consular oath to Princeps";
+    if (aucYear < 870)
+      return "Principate — Imperial Administration; Provincial governors by Imperial rescript";
+    if (aucYear < 962)
+      return "High Principate — Antonine / Severan; Consilium Principis in session";
+    return "Crisis of the Third Century — Successive emperors; Army-nominated Augusti";
+  }
+  if (aucYear < 1060)
+    return "Dominate — Diocletian Reforms; Tetrarchy / Sacred Imperial Court";
+  if (aucYear < 1117)
+    return "Dominate — Constantinian Dynasty; Constantinople administrative center";
+  if (aucYear < 1149)
+    return "Dominate — Theodosian Division; East/West Augusti";
+  return "Dominate — Late Western Empire; Foederati command; Final decline";
+}
+function getTerritoriesForYear(y) {
+  return PROVINCES.filter((p) => y >= p.aucStart && y <= p.aucEnd);
+}
+function getActiveCampaigns(y) {
+  const win = 8;
+  const seen = /* @__PURE__ */ new Set();
+  const res = [];
+  for (const p of PROVINCES) {
+    if (Math.abs(p.aucStart - y) <= win || Math.abs(p.aucEnd - y) <= win) {
+      if (p.campaign && !seen.has(p.campaign)) {
+        seen.add(p.campaign);
+        res.push(p.campaign);
+      }
+    }
+  }
+  return res.slice(0, 4);
+}
 function getGeoJsonCentroid(geometry) {
-  let lats = [];
-  let lngs = [];
-  function collectCoords(coords) {
+  const lats = [];
+  const lngs = [];
+  function collect(coords) {
     if (typeof coords[0][0] === "number") {
       for (const c of coords) {
         lngs.push(c[0]);
         lats.push(c[1]);
       }
     } else if (typeof coords[0][0][0] === "number") {
-      for (const ring of coords) {
-        collectCoords(ring);
-      }
+      for (const ring of coords) collect(ring);
     } else {
-      for (const poly of coords) {
-        collectCoords(poly);
-      }
+      for (const poly of coords) collect(poly);
     }
   }
-  if (geometry.type === "Polygon") {
-    collectCoords(geometry.coordinates);
-  } else if (geometry.type === "MultiPolygon") {
-    collectCoords(geometry.coordinates);
-  } else {
-    return null;
-  }
+  if (geometry.type === "Polygon") collect(geometry.coordinates);
+  else if (geometry.type === "MultiPolygon") collect(geometry.coordinates);
+  else return null;
   if (!lats.length) return null;
-  const lat = lats.reduce((a, b) => a + b, 0) / lats.length;
-  const lng = lngs.reduce((a, b) => a + b, 0) / lngs.length;
-  return [lat, lng];
+  return [
+    lats.reduce((a, b) => a + b, 0) / lats.length,
+    lngs.reduce((a, b) => a + b, 0) / lngs.length
+  ];
 }
-function getFallbackCentroid(coords) {
-  const lat = coords.reduce((s, c) => s + c[0], 0) / coords.length;
-  const lng = coords.reduce((s, c) => s + c[1], 0) / coords.length;
-  return [lat, lng];
+function getCentroid(coords) {
+  return [
+    coords.reduce((s, c) => s + c[0], 0) / coords.length,
+    coords.reduce((s, c) => s + c[1], 0) / coords.length
+  ];
 }
-function makeCityIcon() {
+function buildGeoLookup() {
+  const map = /* @__PURE__ */ new Map();
+  for (const p of PROVINCES)
+    for (const gn of p.geoNames) map.set(gn.toLowerCase(), p);
+  return map;
+}
+const GEO_LOOKUP = buildGeoLookup();
+function findProvinceByGeoName(name) {
+  const lower = name.toLowerCase().trim();
+  if (GEO_LOOKUP.has(lower)) return GEO_LOOKUP.get(lower);
+  for (const [key, prov] of GEO_LOOKUP.entries()) {
+    if (lower.includes(key) || key.includes(lower)) return prov;
+  }
+  return void 0;
+}
+function makeCityIcon(isCapital = false) {
+  const sz = isCapital ? 12 : 8;
   return L$1.divIcon({
-    html: `<div style="width:10px;height:10px;background:#f4d03f;border:2px solid #fff;border-radius:50%;box-shadow:0 0 8px rgba(244,208,63,0.7)"></div>`,
-    iconSize: [10, 10],
-    iconAnchor: [5, 5],
+    html: `<div style="width:${sz}px;height:${sz}px;background:${isCapital ? "#f4d03f" : "#f4c842"};border:2px solid #fff;border-radius:50%;box-shadow:0 0 ${isCapital ? 10 : 6}px rgba(244,208,63,0.8)"></div>`,
+    iconSize: [sz, sz],
+    iconAnchor: [sz / 2, sz / 2],
     className: ""
   });
 }
@@ -29027,55 +29709,51 @@ function makeProvinceLabel(name) {
     className: ""
   });
 }
-function buildGeoNameLookup() {
-  const map = /* @__PURE__ */ new Map();
-  for (const prov of PROVINCES) {
-    for (const geoName of prov.geoNames) {
-      map.set(geoName.toLowerCase(), prov);
-    }
-  }
-  return map;
-}
-const GEO_NAME_LOOKUP = buildGeoNameLookup();
-function findProvinceByGeoName(name) {
-  const lower = name.toLowerCase().trim();
-  if (GEO_NAME_LOOKUP.has(lower)) return GEO_NAME_LOOKUP.get(lower);
-  for (const [key, prov] of GEO_NAME_LOOKUP.entries()) {
-    if (lower.includes(key) || key.includes(lower)) return prov;
-  }
-  return void 0;
+function makeKnownWorldLabel(name) {
+  return L$1.divIcon({
+    html: `<span style="color:#8ab4d4;font-size:8px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,0.9);transform:translate(-50%,-50%);display:block;opacity:0.7">${name}</span>`,
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+    className: ""
+  });
 }
 function App() {
-  const [currentPeriod, setCurrentPeriod] = reactExports.useState(0);
+  const [selectedAucYear, setSelectedAucYear] = reactExports.useState(709);
   const [isPlaying, setIsPlaying] = reactExports.useState(false);
+  const [playbackSpeed, setPlaybackSpeed] = reactExports.useState(500);
+  const [yearInput, setYearInput] = reactExports.useState("709");
   const [geoJsonData, setGeoJsonData] = reactExports.useState(null);
   const [geoLoadError, setGeoLoadError] = reactExports.useState(false);
   const [geoLoading, setGeoLoading] = reactExports.useState(true);
+  const [selectedProvince, setSelectedProvince] = reactExports.useState(
+    null
+  );
   const mapRef = reactExports.useRef(null);
   const mapContainerRef = reactExports.useRef(null);
   const geoLayersRef = reactExports.useRef([]);
   const labelMarkersRef = reactExports.useRef([]);
   const cityMarkersRef = reactExports.useRef([]);
+  const knownWorldLayersRef = reactExports.useRef([]);
   const intervalRef = reactExports.useRef(null);
   reactExports.useEffect(() => {
     let cancelled = false;
-    async function fetchWithTimeout(url, timeoutMs) {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    async function fetchWithTimeout(url, ms) {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), ms);
       try {
-        const r = await fetch(url, { signal: controller.signal });
+        const r = await fetch(url, { signal: ctrl.signal });
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       } finally {
-        clearTimeout(timeoutId);
+        clearTimeout(tid);
       }
     }
-    const GEOJSON_SOURCES = [
+    const SOURCES = [
       "https://raw.githubusercontent.com/klokantech/roman-empire/master/data/provinces.geojson",
       "https://cdn.jsdelivr.net/gh/klokantech/roman-empire@master/data/provinces.geojson"
     ];
     (async () => {
-      for (const url of GEOJSON_SOURCES) {
+      for (const url of SOURCES) {
         try {
           const data = await fetchWithTimeout(url, 1e4);
           if (!cancelled) {
@@ -29083,17 +29761,10 @@ function App() {
             setGeoLoading(false);
           }
           return;
-        } catch (err) {
-          const name = err.name;
-          if (name === "AbortError") {
-            console.warn(`GeoJSON timed out (10s): ${url}`);
-          } else {
-            console.warn(`GeoJSON fetch failed (${url}):`, err);
-          }
+        } catch {
         }
       }
       if (!cancelled) {
-        console.warn("All GeoJSON sources failed, using fallback polygons");
         setGeoLoadError(true);
         setGeoLoading(false);
       }
@@ -29105,39 +29776,34 @@ function App() {
   reactExports.useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
     const map = L$1.map(mapContainerRef.current, {
-      center: [38, 16],
+      center: [41.9, 12.5],
       zoom: 4,
-      minZoom: 3,
-      maxZoom: 7,
-      zoomControl: true
+      minZoom: 2,
+      maxZoom: 8
     });
-    const osmFallback = L$1.tileLayer(
-      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19,
-        noWrap: true
-      }
-    );
-    const cartoLayer = L$1.tileLayer(
+    const osm = L$1.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19,
+      noWrap: true
+    });
+    const carto = L$1.tileLayer(
       "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
       {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
+        attribution: '&copy; OSM &copy; <a href="https://carto.com/">CARTO</a>',
         subdomains: "abcd",
         maxZoom: 19,
         noWrap: true
       }
     );
     let usingFallback = false;
-    cartoLayer.on("tileerror", () => {
+    carto.on("tileerror", () => {
       if (!usingFallback) {
         usingFallback = true;
-        console.warn("CartoDB tiles failed, switching to OSM fallback");
-        map.removeLayer(cartoLayer);
-        osmFallback.addTo(map);
+        map.removeLayer(carto);
+        osm.addTo(map);
       }
     });
-    cartoLayer.addTo(map);
+    carto.addTo(map);
     mapRef.current = map;
     return () => {
       map.remove();
@@ -29148,27 +29814,40 @@ function App() {
     var _a2;
     const map = mapRef.current;
     if (!map || geoLoading) return;
-    for (const layer of geoLayersRef.current) map.removeLayer(layer);
-    for (const marker of labelMarkersRef.current) map.removeLayer(marker);
-    for (const marker of cityMarkersRef.current) map.removeLayer(marker);
+    for (const l of geoLayersRef.current) map.removeLayer(l);
+    for (const m of labelMarkersRef.current) map.removeLayer(m);
+    for (const m of cityMarkersRef.current) map.removeLayer(m);
+    for (const l of knownWorldLayersRef.current) map.removeLayer(l);
     geoLayersRef.current = [];
     labelMarkersRef.current = [];
     cityMarkersRef.current = [];
+    knownWorldLayersRef.current = [];
+    const activeProvinces2 = getTerritoriesForYear(selectedAucYear);
+    const activeIds = new Set(activeProvinces2.map((p) => p.id));
+    const kwStyle = STATUS_STYLES["Known World"];
+    for (const region of KNOWN_WORLD_REGIONS) {
+      const poly = L$1.polygon(region.coordinates, {
+        color: kwStyle.color,
+        weight: kwStyle.weight,
+        fillColor: kwStyle.fillColor,
+        fillOpacity: kwStyle.fillOpacity,
+        interactive: false
+      }).addTo(map);
+      knownWorldLayersRef.current.push(poly);
+      const lbl = L$1.marker(getCentroid(region.coordinates), {
+        icon: makeKnownWorldLabel(region.romanName),
+        interactive: false
+      }).addTo(map);
+      knownWorldLayersRef.current.push(lbl);
+    }
+    const renderedIds = /* @__PURE__ */ new Set();
     if (geoJsonData && !geoLoadError) {
-      const visibleGeoNames = /* @__PURE__ */ new Set();
-      for (const prov of PROVINCES) {
-        if (prov.periods.includes(currentPeriod)) {
-          for (const gn of prov.geoNames) {
-            visibleGeoNames.add(gn.toLowerCase());
-          }
-        }
-      }
       for (const feature of geoJsonData.features) {
         const rawName = ((_a2 = feature.properties) == null ? void 0 : _a2.name) ?? "";
         const prov = findProvinceByGeoName(rawName);
-        if (prov && !prov.periods.includes(currentPeriod)) continue;
-        if (!prov) continue;
-        const style2 = CATEGORY_STYLES[prov.category] ?? DEFAULT_STYLE;
+        if (!prov || !activeIds.has(prov.id)) continue;
+        renderedIds.add(prov.id);
+        const style2 = STATUS_STYLES[prov.status];
         const geoLayer = L$1.geoJSON(feature, {
           style: () => ({
             fillColor: style2.fillColor,
@@ -29176,338 +29855,791 @@ function App() {
             color: style2.color,
             weight: style2.weight
           }),
-          interactive: false
-        }).addTo(map);
+          interactive: true
+        }).on("click", () => setSelectedProvince(prov)).addTo(map);
         geoLayersRef.current.push(geoLayer);
         if (feature.geometry) {
-          const centroid = getGeoJsonCentroid(
-            feature.geometry
-          );
-          if (centroid) {
-            const labelMarker = L$1.marker(centroid, {
-              icon: makeProvinceLabel(prov.name),
-              interactive: false
-            }).addTo(map);
-            labelMarkersRef.current.push(labelMarker);
-          }
+          const c = getGeoJsonCentroid(feature.geometry);
+          if (c)
+            labelMarkersRef.current.push(
+              L$1.marker(c, {
+                icon: makeProvinceLabel(prov.romanName),
+                interactive: false
+              }).addTo(map)
+            );
         }
       }
-      for (const prov of PROVINCES) {
-        if (!prov.periods.includes(currentPeriod)) continue;
-        if (prov.geoNames.length > 0) continue;
-        if (!prov.fallbackCoords.length) continue;
-        const style2 = CATEGORY_STYLES[prov.category] ?? DEFAULT_STYLE;
-        const poly = L$1.polygon(prov.fallbackCoords, {
-          color: style2.color,
-          weight: style2.weight,
-          fillColor: style2.fillColor,
-          fillOpacity: style2.fillOpacity
-        }).addTo(map);
-        geoLayersRef.current.push(poly);
-        const centroid = getFallbackCentroid(
-          prov.fallbackCoords
-        );
-        const labelMarker = L$1.marker(centroid, {
-          icon: makeProvinceLabel(prov.name),
-          interactive: false
-        }).addTo(map);
-        labelMarkersRef.current.push(labelMarker);
-      }
-    } else {
-      for (const prov of PROVINCES) {
-        if (!prov.periods.includes(currentPeriod)) continue;
-        if (!prov.fallbackCoords.length) continue;
-        const style2 = CATEGORY_STYLES[prov.category] ?? DEFAULT_STYLE;
-        const poly = L$1.polygon(prov.fallbackCoords, {
-          color: style2.color,
-          weight: style2.weight,
-          fillColor: style2.fillColor,
-          fillOpacity: style2.fillOpacity
-        }).addTo(map);
-        geoLayersRef.current.push(poly);
-        const centroid = getFallbackCentroid(
-          prov.fallbackCoords
-        );
-        const labelMarker = L$1.marker(centroid, {
-          icon: makeProvinceLabel(prov.name),
-          interactive: false
-        }).addTo(map);
-        labelMarkersRef.current.push(labelMarker);
-      }
     }
-    const cityIcon = makeCityIcon();
-    const period2 = PERIODS[currentPeriod];
+    for (const prov of activeProvinces2) {
+      if (renderedIds.has(prov.id) || !prov.fallbackCoords.length) continue;
+      const style2 = STATUS_STYLES[prov.status];
+      const poly = L$1.polygon(prov.fallbackCoords, {
+        color: style2.color,
+        weight: style2.weight,
+        fillColor: style2.fillColor,
+        fillOpacity: style2.fillOpacity,
+        interactive: true
+      }).on("click", () => setSelectedProvince(prov)).addTo(map);
+      geoLayersRef.current.push(poly);
+      labelMarkersRef.current.push(
+        L$1.marker(getCentroid(prov.fallbackCoords), {
+          icon: makeProvinceLabel(prov.romanName),
+          interactive: false
+        }).addTo(map)
+      );
+    }
     for (const city of CITIES) {
-      if (!period2.cityIds.includes(city.id)) continue;
-      const marker = L$1.marker([city.lat, city.lng], { icon: cityIcon }).bindTooltip(city.name, {
-        permanent: true,
-        direction: "top",
-        offset: [0, -10],
-        className: "city-tooltip"
-      }).addTo(map);
-      cityMarkersRef.current.push(marker);
+      if (selectedAucYear < city.aucStart || selectedAucYear > city.aucEnd)
+        continue;
+      cityMarkersRef.current.push(
+        L$1.marker([city.lat, city.lng], { icon: makeCityIcon(city.isCapital) }).bindTooltip(city.romanName, {
+          permanent: true,
+          direction: "top",
+          offset: [0, -10],
+          className: "city-tooltip"
+        }).addTo(map)
+      );
     }
-  }, [currentPeriod, geoJsonData, geoLoadError, geoLoading]);
+  }, [selectedAucYear, geoJsonData, geoLoadError, geoLoading]);
   reactExports.useEffect(() => {
     if (isPlaying) {
       intervalRef.current = setInterval(() => {
-        setCurrentPeriod((prev) => {
-          if (prev >= 7) {
+        setSelectedAucYear((prev) => {
+          if (prev >= 1229) {
             setIsPlaying(false);
-            return prev;
+            return 1229;
           }
           return prev + 1;
         });
-      }, 2500);
+      }, playbackSpeed);
     } else {
       if (intervalRef.current) clearInterval(intervalRef.current);
     }
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [isPlaying]);
-  const period = PERIODS[currentPeriod];
-  const handleSliderChange = (e) => {
-    setCurrentPeriod(Number(e.target.value));
-  };
+  }, [isPlaying, playbackSpeed]);
+  reactExports.useEffect(() => {
+    setYearInput(String(selectedAucYear));
+  }, [selectedAucYear]);
+  const ruler = getRulerForYear(selectedAucYear);
+  const eraPhase = getEraPhase(selectedAucYear);
+  const bcAdYear = aucToBcAd(selectedAucYear);
+  const activeProvinces = getTerritoriesForYear(selectedAucYear);
+  const totalArea = activeProvinces.reduce((s, p) => s + p.areaSqKm, 0);
+  const activeCampaigns = getActiveCampaigns(selectedAucYear);
+  const adminPhase = getAdminPhase(selectedAucYear);
+  const handleSlider = (e) => setSelectedAucYear(Number(e.target.value));
   const handlePlay = () => {
     if (isPlaying) {
       setIsPlaying(false);
-    } else {
-      if (currentPeriod >= 7) setCurrentPeriod(0);
-      setIsPlaying(true);
+      return;
     }
+    if (selectedAucYear >= 1229) setSelectedAucYear(1);
+    setIsPlaying(true);
   };
+  const handleYearInput = (e) => setYearInput(e.target.value);
+  const handleYearInputCommit = (e) => {
+    if ("key" in e && e.key !== "Enter") return;
+    const raw = yearInput.trim().toUpperCase();
+    const bcMatch = raw.match(/^(\d+)\s*BC$/);
+    const adMatch = raw.match(/^(\d+)\s*AD$/);
+    const aucMatch = raw.match(/^(\d+)$/);
+    let auc = 0;
+    if (bcMatch) auc = bcAdToAuc(Number.parseInt(bcMatch[1]), "BC");
+    else if (adMatch) auc = bcAdToAuc(Number.parseInt(adMatch[1]), "AD");
+    else if (aucMatch) auc = Number.parseInt(aucMatch[1]);
+    if (auc >= 1 && auc <= 1229) setSelectedAucYear(auc);
+    else setYearInput(String(selectedAucYear));
+  };
+  const legendItems = [
+    { status: "Socii", label: "Socii (Allies)" },
+    { status: "Foederati", label: "Foederati" },
+    { status: "Client Kingdom", label: "Client Kingdom" },
+    { status: "Military Occupation", label: "Military Occ." },
+    { status: "Provincia", label: "Provincia" },
+    { status: "Colonia", label: "Colonia" },
+    { status: "Diocesan Province", label: "Diocesan" },
+    { status: "Known World", label: "Known World" },
+    { status: "Abandoned", label: "Abandoned" }
+  ];
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     "div",
     {
       style: {
-        fontFamily: "'Segoe UI', Arial, sans-serif",
         background: "#1a1a2e",
         color: "#eee",
-        height: "100vh",
+        height: "100%",
         display: "flex",
-        flexDirection: "column"
+        flexDirection: "column",
+        overflow: "hidden"
       },
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs(
           "header",
           {
             style: {
-              background: "linear-gradient(135deg, #2B3E50, #8B0000)",
-              padding: "12px 20px",
-              textAlign: "center",
-              flexShrink: 0
+              background: "linear-gradient(135deg,#1e2d40,#5a0a0a)",
+              padding: "8px 16px",
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
+              flexShrink: 0,
+              borderBottom: "2px solid rgba(139,0,0,0.5)"
             },
             children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { style: { fontSize: "1.3em", color: "#fff", margin: 0 }, children: "Roman Empire: Expansion & Decline" }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { style: { fontSize: "0.78em", opacity: 0.75, margin: "2px 0 0" }, children: "Drag the slider to travel through 1,200 years of Roman history" })
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "h1",
+                  {
+                    style: {
+                      fontSize: "1.05em",
+                      color: "#fff",
+                      margin: 0,
+                      fontWeight: 700,
+                      letterSpacing: "0.03em"
+                    },
+                    children: "Roman Empire: Interactive Atlas"
+                  }
+                ),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { style: { fontSize: "0.67em", opacity: 0.65, margin: 0 }, children: "Year-by-year territorial history · AUC 1–1229 (753 BC – 476 AD)" })
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "div",
+                {
+                  style: {
+                    marginLeft: "auto",
+                    display: "flex",
+                    gap: 8,
+                    alignItems: "center"
+                  },
+                  children: [
+                    geoLoading && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { fontSize: "0.67em", opacity: 0.6 }, children: "⏳ Loading…" }),
+                    geoLoadError && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { fontSize: "0.67em", color: "#e5a840" }, children: "⚠ Approx." }),
+                    !geoLoading && !geoLoadError && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { fontSize: "0.67em", color: "#5ec87c" }, children: "✓ GeoJSON" })
+                  ]
+                }
+              )
             ]
           }
         ),
         /* @__PURE__ */ jsxRuntimeExports.jsxs(
           "div",
           {
-            style: {
-              background: "#16213e",
-              padding: "10px 20px",
-              display: "flex",
-              alignItems: "center",
-              gap: 12,
-              flexWrap: "wrap",
-              flexShrink: 0,
-              borderBottom: "2px solid #2a2a4a"
-            },
+            style: { flex: 1, display: "flex", minHeight: 0, overflow: "hidden" },
             children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "label",
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "aside",
                 {
-                  htmlFor: "year-slider",
-                  style: { fontSize: "0.82em", fontWeight: 600, whiteSpace: "nowrap" },
-                  children: "Year:"
-                }
-              ),
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "input",
-                {
-                  id: "year-slider",
-                  "data-ocid": "year-slider",
-                  type: "range",
-                  min: 0,
-                  max: 7,
-                  step: 1,
-                  value: currentPeriod,
-                  onChange: handleSliderChange,
                   style: {
-                    flex: 1,
-                    minWidth: 180,
-                    cursor: "pointer",
-                    accentColor: "#8B0000",
-                    height: 6
-                  }
+                    width: 230,
+                    background: "#12203a",
+                    padding: "10px 9px",
+                    overflowY: "auto",
+                    flexShrink: 0,
+                    borderRight: "2px solid #1e2d40",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 7,
+                    fontSize: "0.78em"
+                  },
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                      "div",
+                      {
+                        "data-ocid": "sidebar.year_display",
+                        style: {
+                          background: "rgba(139,0,0,0.2)",
+                          border: "1px solid #8b0000",
+                          borderRadius: 6,
+                          padding: "7px 8px",
+                          textAlign: "center"
+                        },
+                        children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                            "div",
+                            {
+                              style: {
+                                fontSize: "1.55em",
+                                fontWeight: 700,
+                                color: "#f4d03f",
+                                letterSpacing: "0.02em"
+                              },
+                              children: [
+                                "AUC ",
+                                selectedAucYear
+                              ]
+                            }
+                          ),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { fontSize: "0.88em", color: "#e8c86a", marginTop: 1 }, children: bcAdYear }),
+                          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { style: { fontSize: "0.7em", color: "#9ba8b8", marginTop: 3 }, children: [
+                            "Era: ",
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { style: { color: "#d4a850" }, children: eraPhase })
+                          ] })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                      "div",
+                      {
+                        style: {
+                          background: "rgba(255,255,255,0.04)",
+                          borderLeft: "3px solid #f4d03f",
+                          borderRadius: 4,
+                          padding: "5px 7px"
+                        },
+                        children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "div",
+                            {
+                              style: {
+                                fontSize: "0.66em",
+                                color: "#888",
+                                marginBottom: 2,
+                                textTransform: "uppercase",
+                                letterSpacing: "0.05em"
+                              },
+                              children: "Ruler"
+                            }
+                          ),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { fontWeight: 600, color: "#f0e6c0" }, children: ruler.name }),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { fontSize: "0.73em", color: "#9ba8b8", marginTop: 1 }, children: ruler.title })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                      "div",
+                      {
+                        style: {
+                          background: "rgba(255,255,255,0.03)",
+                          borderLeft: "3px solid #4a6fa5",
+                          borderRadius: 4,
+                          padding: "4px 7px"
+                        },
+                        children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "div",
+                            {
+                              style: {
+                                fontSize: "0.66em",
+                                color: "#888",
+                                marginBottom: 2,
+                                textTransform: "uppercase",
+                                letterSpacing: "0.05em"
+                              },
+                              children: "Admin. Phase"
+                            }
+                          ),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "div",
+                            {
+                              style: { fontSize: "0.76em", color: "#9ba8b8", lineHeight: 1.3 },
+                              children: adminPhase
+                            }
+                          )
+                        ]
+                      }
+                    ),
+                    activeCampaigns.length > 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                      "div",
+                      {
+                        style: {
+                          background: "rgba(200,80,20,0.1)",
+                          border: "1px solid rgba(200,80,20,0.3)",
+                          borderRadius: 4,
+                          padding: "4px 7px"
+                        },
+                        children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "div",
+                            {
+                              style: {
+                                fontSize: "0.66em",
+                                color: "#c86030",
+                                marginBottom: 3,
+                                textTransform: "uppercase",
+                                letterSpacing: "0.05em"
+                              },
+                              children: "Active Campaigns"
+                            }
+                          ),
+                          activeCampaigns.map((c) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                            "div",
+                            {
+                              style: {
+                                fontSize: "0.7em",
+                                color: "#c8a880",
+                                marginBottom: 2,
+                                lineHeight: 1.3
+                              },
+                              children: [
+                                "• ",
+                                c
+                              ]
+                            },
+                            c
+                          ))
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                      "div",
+                      {
+                        style: {
+                          background: "rgba(255,255,255,0.04)",
+                          borderRadius: 4,
+                          padding: "4px 7px"
+                        },
+                        children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                            "div",
+                            {
+                              className: "stat-row",
+                              style: { borderTop: "none", padding: 0, marginBottom: 3 },
+                              children: [
+                                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Territories" }),
+                                /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { style: { color: "#f4d03f" }, children: activeProvinces.length })
+                              ]
+                            }
+                          ),
+                          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat-row", style: { paddingTop: 3 }, children: [
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Area" }),
+                            /* @__PURE__ */ jsxRuntimeExports.jsxs("strong", { style: { color: "#f4d03f" }, children: [
+                              (totalArea / 1e3).toFixed(0),
+                              "k km²"
+                            ] })
+                          ] })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "button",
+                      {
+                        "data-ocid": "sidebar.play_button",
+                        type: "button",
+                        onClick: handlePlay,
+                        style: {
+                          background: isPlaying ? "#5a0a0a" : "#8b0000",
+                          color: "white",
+                          border: `1px solid ${isPlaying ? "#8b0000" : "#c0392b"}`,
+                          borderRadius: 6,
+                          padding: "6px 10px",
+                          cursor: "pointer",
+                          fontWeight: 700,
+                          fontSize: "0.83em",
+                          letterSpacing: "0.03em",
+                          transition: "background 0.2s"
+                        },
+                        children: isPlaying ? "⏸ Pause" : "▶ Play Timeline"
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { display: "flex", gap: 3 }, children: [
+                      { label: "Slow", ms: 2e3 },
+                      { label: "Normal", ms: 500 },
+                      { label: "Fast", ms: 80 }
+                    ].map(({ label, ms }) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "button",
+                      {
+                        "data-ocid": `sidebar.speed_${label.toLowerCase()}`,
+                        type: "button",
+                        onClick: () => setPlaybackSpeed(ms),
+                        style: {
+                          flex: 1,
+                          background: playbackSpeed === ms ? "rgba(139,0,0,0.5)" : "rgba(255,255,255,0.06)",
+                          color: playbackSpeed === ms ? "#f4d03f" : "#777",
+                          border: `1px solid ${playbackSpeed === ms ? "#8b0000" : "rgba(255,255,255,0.1)"}`,
+                          borderRadius: 4,
+                          padding: "2px 0",
+                          cursor: "pointer",
+                          fontSize: "0.68em",
+                          transition: "all 0.15s"
+                        },
+                        children: label
+                      },
+                      label
+                    )) }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(
+                        "label",
+                        {
+                          htmlFor: "year-input",
+                          style: {
+                            fontSize: "0.66em",
+                            color: "#888",
+                            display: "block",
+                            marginBottom: 2,
+                            textTransform: "uppercase",
+                            letterSpacing: "0.05em"
+                          },
+                          children: "Jump (AUC / BC / AD)"
+                        }
+                      ),
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(
+                        "input",
+                        {
+                          id: "year-input",
+                          "data-ocid": "sidebar.year_input",
+                          type: "text",
+                          value: yearInput,
+                          onChange: handleYearInput,
+                          onKeyDown: handleYearInputCommit,
+                          onBlur: handleYearInputCommit,
+                          placeholder: "709 or 44 BC or 117 AD",
+                          style: {
+                            width: "100%",
+                            background: "rgba(255,255,255,0.07)",
+                            border: "1px solid rgba(255,255,255,0.15)",
+                            borderRadius: 4,
+                            color: "#f4d03f",
+                            padding: "4px 7px",
+                            fontSize: "0.82em",
+                            outline: "none",
+                            boxSizing: "border-box"
+                          }
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(
+                        "div",
+                        {
+                          style: {
+                            fontSize: "0.66em",
+                            color: "#888",
+                            marginBottom: 3,
+                            textTransform: "uppercase",
+                            letterSpacing: "0.05em"
+                          },
+                          children: "Status Legend"
+                        }
+                      ),
+                      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { display: "flex", flexDirection: "column", gap: 2 }, children: legendItems.map((item) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                        "div",
+                        {
+                          style: {
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 5,
+                            fontSize: "0.73em"
+                          },
+                          children: [
+                            /* @__PURE__ */ jsxRuntimeExports.jsx(
+                              "div",
+                              {
+                                style: {
+                                  width: 10,
+                                  height: 10,
+                                  background: STATUS_STYLES[item.status].fillColor,
+                                  borderRadius: 2,
+                                  flexShrink: 0,
+                                  border: `1px solid ${STATUS_STYLES[item.status].color}`,
+                                  opacity: STATUS_STYLES[item.status].fillOpacity + 0.2
+                                }
+                              }
+                            ),
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { color: "#9ba8b8" }, children: item.label })
+                          ]
+                        },
+                        item.status
+                      )) })
+                    ] })
+                  ]
                 }
               ),
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
+              /* @__PURE__ */ jsxRuntimeExports.jsxs(
                 "div",
                 {
                   style: {
-                    fontSize: "1.4em",
-                    fontWeight: 700,
-                    color: "#f4d03f",
-                    minWidth: 90,
-                    textAlign: "center"
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    minWidth: 0,
+                    position: "relative"
                   },
-                  children: period.label
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "div",
+                      {
+                        ref: mapContainerRef,
+                        "data-ocid": "atlas.map_container",
+                        style: { flex: 1, minHeight: 0, zIndex: 1 }
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                      "div",
+                      {
+                        style: {
+                          background: "#0f1629",
+                          borderTop: "2px solid #1e2d40",
+                          padding: "6px 14px 8px",
+                          flexShrink: 0
+                        },
+                        children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { position: "relative", height: 18, marginBottom: 1 }, children: TIMELINE_EVENTS.map((ev) => {
+                            const pct = (ev.auc - 1) / (1229 - 1) * 100;
+                            const near = Math.abs(selectedAucYear - ev.auc) < 20;
+                            return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                              "div",
+                              {
+                                style: {
+                                  position: "absolute",
+                                  left: `${pct}%`,
+                                  transform: "translateX(-50%)",
+                                  display: "flex",
+                                  flexDirection: "column",
+                                  alignItems: "center",
+                                  pointerEvents: "none"
+                                },
+                                children: [
+                                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                                    "span",
+                                    {
+                                      style: {
+                                        fontSize: "0.54em",
+                                        color: near ? "#f4d03f" : "#445",
+                                        whiteSpace: "nowrap",
+                                        fontWeight: near ? 700 : 400,
+                                        lineHeight: 1
+                                      },
+                                      children: ev.label
+                                    }
+                                  ),
+                                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                                    "div",
+                                    {
+                                      style: {
+                                        width: 1,
+                                        height: 4,
+                                        background: near ? "#8b0000" : "#334"
+                                      }
+                                    }
+                                  )
+                                ]
+                              },
+                              ev.auc
+                            );
+                          }) }),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "input",
+                            {
+                              id: "auc-slider",
+                              "data-ocid": "timeline.slider",
+                              type: "range",
+                              min: 1,
+                              max: 1229,
+                              step: 1,
+                              value: selectedAucYear,
+                              onChange: handleSlider,
+                              style: {
+                                width: "100%",
+                                cursor: "pointer",
+                                accentColor: "#8b0000",
+                                height: 6
+                              }
+                            }
+                          ),
+                          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                            "div",
+                            {
+                              style: {
+                                textAlign: "center",
+                                marginTop: 3,
+                                fontSize: "0.72em",
+                                color: "#9ba8b8"
+                              },
+                              children: [
+                                /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { style: { color: "#f4d03f", fontWeight: 700 }, children: [
+                                  "AUC ",
+                                  selectedAucYear
+                                ] }),
+                                " | ",
+                                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { color: "#e8c86a" }, children: bcAdYear }),
+                                " | ",
+                                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { style: { color: "#c8a880" }, children: ruler.name })
+                              ]
+                            }
+                          )
+                        ]
+                      }
+                    )
+                  ]
                 }
               ),
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "button",
+              selectedProvince && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                "aside",
                 {
-                  "data-ocid": "play-btn",
-                  type: "button",
-                  onClick: handlePlay,
+                  "data-ocid": "infopanel.territory_panel",
                   style: {
-                    padding: "6px 16px",
-                    background: "#8B0000",
-                    color: "white",
-                    border: "none",
-                    borderRadius: 6,
-                    cursor: "pointer",
-                    fontWeight: 600,
-                    fontSize: "0.82em"
+                    width: 250,
+                    background: "#12203a",
+                    padding: "10px",
+                    overflowY: "auto",
+                    flexShrink: 0,
+                    borderLeft: "2px solid #1e2d40",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 7,
+                    fontSize: "0.78em"
                   },
-                  children: isPlaying ? "⏸ Pause" : "▶ Play"
-                }
-              ),
-              geoLoading && /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "span",
-                {
-                  style: { fontSize: "0.72em", opacity: 0.65, whiteSpace: "nowrap" },
-                  children: "⏳ Loading historical boundaries…"
-                }
-              ),
-              geoLoadError && /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "span",
-                {
-                  style: {
-                    fontSize: "0.72em",
-                    color: "#e74c3c",
-                    whiteSpace: "nowrap"
-                  },
-                  children: "⚠ Using approximate boundaries"
-                }
-              ),
-              !geoLoading && !geoLoadError && /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "span",
-                {
-                  style: {
-                    fontSize: "0.72em",
-                    color: "#2ecc71",
-                    whiteSpace: "nowrap"
-                  },
-                  children: "✓ Historical GeoJSON loaded"
+                  children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                      "div",
+                      {
+                        style: {
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "flex-start"
+                        },
+                        children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "h2",
+                            {
+                              style: {
+                                fontSize: "1.05em",
+                                color: "#f4d03f",
+                                margin: 0,
+                                fontWeight: 700,
+                                letterSpacing: "0.04em"
+                              },
+                              children: selectedProvince.romanName
+                            }
+                          ),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "button",
+                            {
+                              "data-ocid": "infopanel.close_button",
+                              type: "button",
+                              onClick: () => setSelectedProvince(null),
+                              style: {
+                                background: "transparent",
+                                border: "none",
+                                color: "#888",
+                                cursor: "pointer",
+                                fontSize: "1.15em",
+                                lineHeight: 1,
+                                padding: 2
+                              },
+                              "aria-label": "Close panel",
+                              children: "×"
+                            }
+                          )
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "div",
+                      {
+                        style: {
+                          display: "inline-block",
+                          background: STATUS_STYLES[selectedProvince.status].fillColor,
+                          color: "#fff",
+                          fontSize: "0.7em",
+                          fontWeight: 700,
+                          padding: "2px 7px",
+                          borderRadius: 10,
+                          letterSpacing: "0.05em",
+                          alignSelf: "flex-start",
+                          textShadow: "0 1px 3px rgba(0,0,0,0.6)"
+                        },
+                        children: selectedProvince.status.toUpperCase()
+                      }
+                    ),
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                      "div",
+                      {
+                        style: {
+                          background: "rgba(255,255,255,0.04)",
+                          borderRadius: 4,
+                          padding: "5px 7px"
+                        },
+                        children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                            "div",
+                            {
+                              className: "stat-row",
+                              style: { borderTop: "none", padding: 0, marginBottom: 3 },
+                              children: [
+                                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Area" }),
+                                /* @__PURE__ */ jsxRuntimeExports.jsxs("strong", { style: { color: "#f4d03f" }, children: [
+                                  selectedProvince.areaSqKm.toLocaleString(),
+                                  " km²"
+                                ] })
+                              ]
+                            }
+                          ),
+                          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat-row", style: { paddingTop: 3 }, children: [
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Acquired" }),
+                            /* @__PURE__ */ jsxRuntimeExports.jsxs("strong", { style: { color: "#f4d03f" }, children: [
+                              "AUC ",
+                              selectedProvince.aucStart,
+                              " (",
+                              aucToBcAd(selectedProvince.aucStart),
+                              ")"
+                            ] })
+                          ] }),
+                          selectedProvince.aucEnd < 1229 && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat-row", style: { paddingTop: 3 }, children: [
+                            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Abandoned" }),
+                            /* @__PURE__ */ jsxRuntimeExports.jsxs("strong", { style: { color: "#e57c5a" }, children: [
+                              "AUC ",
+                              selectedProvince.aucEnd,
+                              " (",
+                              aucToBcAd(selectedProvince.aucEnd),
+                              ")"
+                            ] })
+                          ] })
+                        ]
+                      }
+                    ),
+                    selectedProvince.campaign && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                      "div",
+                      {
+                        style: {
+                          background: "rgba(200,80,20,0.1)",
+                          border: "1px solid rgba(200,80,20,0.3)",
+                          borderRadius: 4,
+                          padding: "4px 7px"
+                        },
+                        children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "div",
+                            {
+                              style: {
+                                fontSize: "0.66em",
+                                color: "#c86030",
+                                marginBottom: 2,
+                                textTransform: "uppercase",
+                                letterSpacing: "0.05em"
+                              },
+                              children: "Campaign"
+                            }
+                          ),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx(
+                            "div",
+                            {
+                              style: {
+                                fontSize: "0.8em",
+                                color: "#c8a880",
+                                lineHeight: 1.3
+                              },
+                              children: selectedProvince.campaign
+                            }
+                          )
+                        ]
+                      }
+                    ),
+                    selectedProvince.description && /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "div",
+                      {
+                        style: { color: "#9ba8b8", lineHeight: 1.4, fontSize: "0.8em" },
+                        children: selectedProvince.description
+                      }
+                    )
+                  ]
                 }
               )
             ]
           }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "div",
-          {
-            style: {
-              display: "flex",
-              gap: 10,
-              flexWrap: "wrap",
-              padding: "6px 20px",
-              background: "#0f1629",
-              flexShrink: 0
-            },
-            children: [
-              { color: "#8B0000", label: "Core Italy" },
-              { color: "#c0392b", label: "Western Provinces" },
-              { color: "#8B6914", label: "Eastern Provinces" },
-              { color: "#6B238E", label: "Africa / Egypt" },
-              { color: "#f4d03f", label: "Major City", circle: true }
-            ].map((item) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              "div",
-              {
-                style: {
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 4,
-                  fontSize: "0.7em",
-                  color: "#aaa"
-                },
-                children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(
-                    "div",
-                    {
-                      style: {
-                        width: 10,
-                        height: 10,
-                        background: item.color,
-                        borderRadius: item.circle ? "50%" : 2,
-                        flexShrink: 0
-                      }
-                    }
-                  ),
-                  item.label
-                ]
-              },
-              item.label
-            ))
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { style: { flex: 1, display: "flex", minHeight: 0 }, children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "div",
-            {
-              ref: mapContainerRef,
-              "data-ocid": "map-container",
-              style: { flex: 1, minWidth: 0, height: "100%", zIndex: 1 }
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs(
-            "aside",
-            {
-              style: {
-                width: 310,
-                background: "#16213e",
-                padding: 14,
-                overflowY: "auto",
-                flexShrink: 0,
-                borderLeft: "2px solid #2a2a4a"
-              },
-              children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: `era-badge ${period.eraClass}`, children: period.era }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "info-card", style: { marginTop: 8 }, children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { children: period.title }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: period.desc }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat-row", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Est. Population" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: period.stats.pop })
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat-row", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Territory" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: period.stats.area })
-                  ] }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "stat-row", children: [
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Government" }),
-                    /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: period.stats.gov })
-                  ] })
-                ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "prompt-box", style: { marginTop: 10 }, children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("h4", { children: "Think About It" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: period.prompt })
-                ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "teacher-note", style: { marginTop: 10 }, children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: "Teacher Note:" }),
-                  ' Province boundaries shown are from the Digital Atlas of the Roman Empire (DARE) via klokantech/roman-empire open data. They reflect approximately 117 AD peak-empire extent. Population figures are scholarly estimates. The "fall of Rome" (476 AD) refers to the Western Empire; the Eastern (Byzantine) Empire continued to 1453 AD. All dates use BC/AD per NYS requirements.'
-                ] })
-              ]
-            }
-          )
-        ] })
+        )
       ]
     }
   );
