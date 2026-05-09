@@ -1,0 +1,25 @@
+{
+  "overview": "An interactive Roman Empire map timeline spanning 1,200 years of history (753 BC – 476 AD). Explore individual named Roman provinces on a real geographic map, watch territory expand and contract across 8 historical periods, and read educational sidebar content with era badges, population stats, and Think About It prompts.",
+  "features": [
+    "Interactive Leaflet map with CartoDB Voyager geographic tiles",
+    "38+ individual named Roman provinces as labeled polygons",
+    "Province visibility changes accurately across 8 historical time periods",
+    "Color-coded province categories: Italy Core, Western, Eastern, African",
+    "8 major city markers with persistent name labels",
+    "Play/pause timeline animation with 2.5-second auto-advance",
+    "Sidebar era badges, population stats, government info, and Think About It prompts",
+    "Responsive layout: desktop side-by-side, mobile stacked",
+    "Dark elegant educational atlas aesthetic with gold accents"
+  ],
+  "category": "education",
+  "tags": [
+    "history",
+    "roman-empire",
+    "interactive-map",
+    "timeline",
+    "education",
+    "leaflet",
+    "geography"
+  ],
+  "last_updated": "2026-04-12T18:51:02.934Z"
+}

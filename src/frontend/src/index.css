@@ -1,0 +1,294 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Lora";
+    --font-body: "General Sans";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.5rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.35 0 0;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.95 0 0;
+    --secondary-foreground: 0.25 0 0;
+    --muted: 0.95 0 0;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.35 0 0;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.9 0 0;
+    --input: 0.9 0 0;
+    --ring: 0.35 0 0;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.35 0 0;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.95 0 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.9 0 0;
+    --sidebar-ring: 0.35 0 0;
+  }
+
+  .dark {
+    --background: 0.1 0 0;
+    --foreground: 0.92 0 0;
+    --card: 0.135 0 0;
+    --card-foreground: 0.92 0 0;
+    --popover: 0.17 0 0;
+    --popover-foreground: 0.92 0 0;
+
+    --primary: 0.35 0.16 22;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.17 0 0;
+    --secondary-foreground: 0.88 0 0;
+    --muted: 0.17 0 0;
+    --muted-foreground: 0.58 0 0;
+
+    --accent: 0.82 0.18 86;
+    --accent-foreground: 0.1 0 0;
+
+    --destructive: 0.35 0.16 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.82 0.18 86;
+
+    --chart-1: 0.49 0.24 264;
+    --chart-2: 0.7 0.17 162;
+    --chart-3: 0.77 0.19 70;
+    --chart-4: 0.63 0.27 304;
+    --chart-5: 0.65 0.25 16;
+
+    --sidebar: 0.135 0 0;
+    --sidebar-foreground: 0.92 0 0;
+    --sidebar-primary: 0.35 0.16 22;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.82 0.18 86;
+    --sidebar-accent-foreground: 0.1 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.82 0.18 86;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/assets/fonts/Lora.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .text-accent {
+    @apply text-accent-foreground;
+  }
+
+  .shadow-atlas {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ─── Leaflet overrides ─────────────────────────────── */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: #a8c8e8;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  background: rgba(0, 0, 0, 0.55) !important;
+  color: #ccc !important;
+}
+
+.leaflet-control-attribution a {
+  color: #aaa !important;
+}
+
+/* City tooltip */
+.city-tooltip {
+  background: rgba(0, 0, 0, 0.88) !important;
+  color: #f4d03f !important;
+  border: 1px solid #f4d03f !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+
+.city-tooltip::before {
+  border-top-color: #f4d03f !important;
+}
+
+/* Province labels */
+.province-label {
+  display: block;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.7), 1px 0
+    3px rgba(0, 0, 0, 0.8), -1px 0 3px rgba(0, 0, 0, 0.8);
+  transform: translate(-50%, -50%);
+}
+
+/* ─── Roman Era UI components ───────────────────────── */
+.era-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.72em;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #fff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.era-monarchy {
+  background: #7f8c8d;
+}
+.era-republic {
+  background: #2980b9;
+}
+.era-empire {
+  background: #8b0000;
+}
+.era-decline {
+  background: #555;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-left: 4px solid #f4d03f;
+}
+
+.info-card h3 {
+  font-size: 0.95em;
+  color: #f4d03f;
+  margin: 0 0 5px;
+}
+
+.info-card p {
+  font-size: 0.78em;
+  line-height: 1.45;
+  color: #bbb;
+  margin: 0;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stat-row span {
+  font-size: 0.72em;
+  color: #888;
+}
+
+.stat-row strong {
+  font-size: 0.82em;
+  color: #f4d03f;
+}
+
+.prompt-box {
+  background: rgba(139, 0, 0, 0.15);
+  border: 1px solid #8b0000;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.prompt-box h4 {
+  font-size: 0.8em;
+  color: #e74c3c;
+  margin: 0 0 4px;
+}
+
+.prompt-box p {
+  font-size: 0.76em;
+  color: #ccc;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.teacher-note {
+  background: #332d1a;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.7em;
+  color: #aaa;
+  line-height: 1.4;
+}
+
+.teacher-note strong {
+  color: #f4d03f;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  aside {
+    width: 100% !important;
+    max-height: 260px;
+    border-left: none !important;
+    border-top: 2px solid #2a2a4a;
+  }
+}
